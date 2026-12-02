@@ -135,7 +135,7 @@ const content = {
       englishName: 'How they were made',
       ceilingPosition: { x: -0.5, y: -0.45 },
       summary:
-        'Many star ceilings are too high to reach, with stars more than 50 feet (15 m) above the floor at some sites. Geographer Stephen Jett concluded that many or most of the crosses were printed with stamps made from yucca leaves or other materials, not painted by hand. For a lower ceiling, the stamp could be tied to a long pole. For the highest ones, a stamp loaded with paint was tied to an arrow and shot up at the rock, so each hit left a cross.',
+        'Many star ceilings are too high to reach, with stars more than 50 feet (15 m) above the floor at some sites. Geographer Stephen Jett concluded that many or most of the crosses were printed with stamps made from yucca leaves or other materials, not painted by hand. For a lower ceiling, the stamp could be tied to a long pole. For the highest ones, a stamp loaded with paint was tied to an arrow and shot up at the rock.',
       image: {
         src: 'images/ceiling/many-stars-stamped-detail.jpg',
         alt: 'Close view of thick white crosses on black rock, several with doubled or offset arms and flecks of spattered paint.',
