@@ -8,7 +8,6 @@ import { installGeneratedStyles } from './paper.js';
 import { resolveStorySeason } from './season.js';
 import { createTopBar } from './top-bar.js';
 import { createIntro } from './intro.js';
-import { createJournal } from './journal.js';
 import { createPopup } from './popup.js';
 import { createTour } from './tour.js';
 import { createSkyControls } from './sky-controls.js';
@@ -31,9 +30,8 @@ export function createUI({ root, experience, content }) {
   const store = createStore({
     ...initialState,
     narrow: narrowQuery.matches,
-    journalOpen: !narrowQuery.matches && window.innerWidth >= 1200,
   });
-  narrowQuery.addEventListener('change', (e) => store.set({ narrow: e.matches, journalOpen: false, skyOpen: false }));
+  narrowQuery.addEventListener('change', (e) => store.set({ narrow: e.matches }));
 
   const xp = wrapExperience(experience, store);
   const live = h('div', { class: 'sr-only', 'aria-live': 'polite', 'aria-atomic': 'true' });
@@ -54,7 +52,6 @@ export function createUI({ root, experience, content }) {
   ctx.layer = layer;
 
   createTopBar(ctx);
-  createJournal(ctx);
   createPopup(ctx);
   const dock = h('div', { class: 'dock' });
   layer.append(dock);
@@ -66,11 +63,10 @@ export function createUI({ root, experience, content }) {
   createHints(ctx);
   createIntro(ctx);
 
-  // Expose the dock's parts' heights to CSS so the field note and the journal never sit under
-  // the walk card or the sky controls.
+  // Expose the dock's parts' heights to CSS so the field note never sits under
+  // the walk card or the sky readout.
   const rootStyle = document.documentElement.style;
   const tourEl = dock.querySelector('.tour');
-  // The whole sky column, so the journal also clears the sky panel when it is open.
   const skyEl = dock.querySelector('.sky');
   const ro = new ResizeObserver(() => {
     rootStyle.setProperty('--dock-h', `${dock.offsetHeight}px`);
@@ -95,7 +91,7 @@ export function createUI({ root, experience, content }) {
   // The scene takes pointer input only when nothing modal covers it.
   store.subscribe(
     (blocked) => xp.call('setInputEnabled', !blocked),
-    (s) => s.phase !== 'explore' || Boolean(s.modal) || (s.narrow && s.journalOpen),
+    (s) => s.phase !== 'explore' || Boolean(s.modal),
   );
 
   // The scene's labels wait behind the title screen and the no-WebGL page.
@@ -124,13 +120,7 @@ export function createUI({ root, experience, content }) {
     if (e.key !== 'Escape' || e.defaultPrevented) return;
     const s = store.get();
     if (s.modal) return;
-    if (s.narrow && s.journalOpen) {
-      ctx.actions.setJournalOpen(false, { restoreFocus: true });
-      e.preventDefault();
-    } else if (s.skyOpen) {
-      ctx.actions.setSkyOpen(false, { restoreFocus: true });
-      e.preventDefault();
-    } else if (s.openPoi) {
+    if (s.openPoi) {
       ctx.actions.closePoi();
       e.preventDefault();
     }

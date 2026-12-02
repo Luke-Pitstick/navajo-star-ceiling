@@ -22,7 +22,8 @@ export function createModal(ctx, { name, title, className = '', seed = 11, close
   const sheet = h('div', { class: 'dialog__sheet' }, h('header', { class: 'dialog__head' }, heading, closeButton), body);
   const dialog = h('dialog', { class: `dialog ${className}`.trim(), 'aria-labelledby': headingId }, sheet);
   ctx.root.append(dialog);
-  attachPaper(sheet, { seed, shadow: 8 });
+  // Dialogs are for reading, so no soot smudges behind the text.
+  attachPaper(sheet, { seed, shadow: 8, smudges: false });
 
   let opener = null;
 

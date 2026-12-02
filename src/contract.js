@@ -12,7 +12,7 @@
  * ---------------------------------------------------------------------------
  *
  * @typedef {Object} ImageRef
- * @property {string} src        Path relative to the site root, e.g. "images/sky/pleiades.jpg".
+ * @property {string} src        Path relative to the site root, e.g. "images/sky/big-dipper.jpg".
  *                               Resolve with import.meta.env.BASE_URL + src.
  * @property {string} alt
  * @property {string} caption    One line shown under the picture.
@@ -38,19 +38,18 @@
  * @property {number} [extentDeg]     sky: approximate angular diameter, used to pick the zoom.
  *                                    Defaults to the computed extent of `stars`.
  * @property {string} [bestTime]      sky: ISO 8601 local date-time with offset at which the
- *                                    object is well placed from the site, e.g.
- *                                    "2026-12-01T21:00:00-07:00". focusPoi() turns the sky to this.
+ *                                    object is best placed on the night the sky is held to, e.g.
+ *                                    "2026-12-02T21:00:00-07:00". focusPoi() turns the sky to this.
  * @property {{x:number, y:number}} [ceilingPosition]
  *   ceiling: position on the ceiling plan, each in -1..1 (x = east, y = north, 0,0 = zenith
  *   of the shelter dome). Points outside the unit circle are clamped.
  * @property {'fire'} [groundAnchor]  ground: named anchor in the scene.
- * @property {string} summary         2-3 sentence popup text.
- * @property {boolean} [seasonal]     True when summary/story carry sky teachings that Dine
+ * @property {string} summary         The note's text: one short paragraph.
+ * @property {boolean} [seasonal]     True when the summary carries sky teachings that Dine
  *                                    tradition shares only in winter (see meta.storySeason).
  *                                    Outside the season the UI shows offSeasonSummary and the
- *                                    season notice instead of summary and story.
+ *                                    season notice instead of the summary.
  * @property {string} [offSeasonSummary]  Plain astronomical description used outside the season.
- * @property {string[]} [story]       Longer text, one string per paragraph.
  * @property {ImageRef|null} image    "The picture it was based on".
  * @property {string[]} sources       Keys into content.sources.
  * @property {{label:string, url:string}[]} [links]
@@ -87,7 +86,7 @@
  * @property {string} [url]
  *
  * @typedef {Object} Content
- * @property {{title:string, subtitle:string, claim:string[], acknowledgment:string[], about:string[],
+ * @property {{title:string, subtitle:string, acknowledgment:string[], about:string[],
  *   storySeason:{start:{month:number, day:number}, end:{month:number, day:number}, notice:string[]}}} meta
  *   storySeason: the winter storytelling season (inclusive, wraps the new year, judged by the
  *   visitor's real local date, not the simulated sky time). Months are 1-12.
@@ -153,7 +152,7 @@
  *   Turn the sky to a date/time (animated by sweeping the stars around the pole).
  * @property {() => Date} getTime
  * @property {(rate:number) => void} setTimeRate
- *   Simulated seconds per real second. 1 = real time (default), 0 = frozen, 600 = time-lapse.
+ *   Simulated seconds per real second. 0 = frozen (default, the sky is held on one night), 1 = real time.
  * @property {(ids:string[]|null) => void} setHighlighted
  *   Emphasise these POIs (brighter figure, pulsing marker) and dim the others; null clears.
  * @property {(visible:boolean) => void} setLabelsVisible

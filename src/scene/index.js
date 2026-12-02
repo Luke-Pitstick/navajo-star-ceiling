@@ -33,7 +33,8 @@ export function createExperience({ canvas, labelLayer, content, starCatalog }) {
 
   const state = {
     timeMs: Number.isFinite(parseInstant(site.initialTime)) ? parseInstant(site.initialTime) : Date.now(),
-    timeRate: 1,
+    // The sky is held on one night (content.site.initialTime); only setTime moves it.
+    timeRate: 0,
     sweep: null, // {lst, tween}
     ceilingVisibility: 1,
     ceilingTween: null,

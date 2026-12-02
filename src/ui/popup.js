@@ -159,7 +159,7 @@ export function createPopup(ctx) {
     horizonLine = h(
       'p',
       { class: 'note__horizon', role: 'status', hidden: true },
-      'Below the horizon at this hour. Use “Turn the sky” to bring it up.',
+      'Below the horizon at this hour.',
     );
     parts.push(horizonLine);
 
@@ -180,17 +180,6 @@ export function createPopup(ctx) {
           ),
         );
       }
-    }
-
-    if (view.story.length) {
-      parts.push(
-        h(
-          'details',
-          { class: 'note__story disclosure' },
-          h('summary', {}, h('span', { text: 'Read the story' })),
-          h('div', { class: 'note__story-body' }, view.story.map((p) => h('p', { text: p }))),
-        ),
-      );
     }
 
     const related = (poi.related || []).map((id) => model.poisById.get(id)).filter(Boolean);

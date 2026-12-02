@@ -112,7 +112,7 @@ export const config = {
     extinctionPerAirmass: 0.22, // a high (1.9 km), dry site
     horizonFadeDeg: 1.5,
     // Stars that belong to a sky POI stay visible (dimmed, reddened) right down to the
-    // horizon notch: e.g. the Coyote Star (Canopus) culminates only ~1.2 deg up.
+    // horizon notch, e.g. a constellation that has only just risen.
     poiMaxExtinctionMag: 2.4,
     poiFadeFromDeg: 0.2,
     poiFadeToDeg: 0.6,

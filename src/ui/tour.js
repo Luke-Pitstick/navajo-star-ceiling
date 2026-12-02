@@ -68,10 +68,6 @@ export function createTour(ctx) {
       xp.call('setFraming', framing());
       if (step.view) xp.call('lookAt', step.view);
     }
-    // The last step hands over to the journal, so it comes back where there is room for it.
-    if (index === steps.length - 1 && !store.get().narrow && window.innerWidth >= 1200) {
-      store.set({ journalOpen: true });
-    }
     announce(`Step ${index + 1} of ${steps.length}: ${step.title}`);
   }
 
@@ -89,8 +85,6 @@ export function createTour(ctx) {
 
   function startTour(index = 0) {
     if (!steps.length || store.get().phase !== 'explore') return;
-    // The walk has the floor: the journal folds away until the walk ends.
-    store.set(store.get().narrow ? { journalOpen: false, skyOpen: false } : { journalOpen: false });
     enterStep(index);
     requestAnimationFrame(() => title.focus({ preventScroll: true }));
   }
@@ -100,8 +94,6 @@ export function createTour(ctx) {
     store.set({ tourIndex: -1, tourStepDone: false, baseHighlight: null });
     xp.call('setHighlighted', null);
     if (!store.get().openPoi) xp.call('setFraming', FRAMING_CENTER);
-    // Hand over to free exploring with the list of notes open, where there is room for it.
-    if (!store.get().narrow && window.innerWidth >= 1200) store.set({ journalOpen: true });
     announce(finished ? 'Guided walk finished.' : 'You left the walk.');
     requestAnimationFrame(() => document.querySelector('.top-bar [data-action="walk"]')?.focus({ preventScroll: true }));
   }
@@ -109,8 +101,8 @@ export function createTour(ctx) {
   actions.startTour = startTour;
   actions.leaveTour = leaveTour;
 
-  // waitForPoi: opening the asked-for POI (by clicking it in the scene, its label, or the
-  // journal) completes the step; the visitor continues when they have read the note.
+  // waitForPoi: opening the asked-for POI (by clicking it in the scene, or its label)
+  // completes the step; the visitor continues when they have read the note.
   store.subscribe(
     (openId) => {
       const s = store.get();

@@ -43,11 +43,11 @@ describe('resolveStorySeason', () => {
 });
 
 describe('seasonal text', () => {
-  const poi = { summary: 'Story summary', story: ['A story'], seasonal: true, offSeasonSummary: 'Plain summary' };
+  const poi = { summary: 'Story summary', seasonal: true, offSeasonSummary: 'Plain summary' };
   it('withholds seasonal stories out of season', () => {
-    expect(seasonalView(poi, false)).toEqual({ withheld: true, summary: 'Plain summary', story: [] });
-    expect(seasonalView(poi, true)).toEqual({ withheld: false, summary: 'Story summary', story: ['A story'] });
-    expect(seasonalView({ ...poi, seasonal: false }, false).story).toEqual(['A story']);
+    expect(seasonalView(poi, false)).toEqual({ withheld: true, summary: 'Plain summary' });
+    expect(seasonalView(poi, true)).toEqual({ withheld: false, summary: 'Story summary' });
+    expect(seasonalView({ ...poi, seasonal: false }, false).summary).toEqual('Story summary');
   });
   it('swaps in offSeasonBody for tour steps out of season', () => {
     const step = { body: ['in'], offSeasonBody: ['out'] };

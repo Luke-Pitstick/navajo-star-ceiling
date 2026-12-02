@@ -18,9 +18,6 @@ if (options.get('images')) {
     'nahookos-biko': ['images/sky/polaris-star-trails.jpg', 'Star trails circling Polaris'],
     'nahookos-bika': ['images/sky/big-dipper.jpg', 'The Big Dipper'],
     'nahookos-biaad': ['images/sky/cassiopeia.jpg', 'Cassiopeia'],
-    dilyehe: ['images/sky/pleiades.jpg', 'The Pleiades star cluster'],
-    yikaisdaha: ['images/sky/milky-way.jpg', 'The Milky Way across the whole sky'],
-    fire: ['images/setting/hogan-interior-central-fire-c1900.jpg', 'Inside a hogan, around the central fire'],
   };
   for (const poi of content.pois) {
     const pic = pictures[poi.id];
@@ -57,11 +54,6 @@ if (options.get('long')) {
   const poi = content.pois[1];
   poi.englishName = 'Male Revolving One, the figure who circles the fire all night';
   poi.summary += ' '.concat('More placeholder text to fill the note. '.repeat(6));
-  poi.story = Array.from({ length: 4 }, (_, i) => `Story paragraph ${i + 1}. ${'Placeholder sentence for length. '.repeat(8)}`);
-  content.meta.claim = [
-    `${content.meta.claim[0]} ${'A longer claim sentence to see how two full paragraphs sit on the title screen. '.repeat(4)}`,
-    'Second paragraph of the claim. '.repeat(6),
-  ];
   content.sources = {
     ...content.sources,
     'b-source': { citation: 'Another, A. (2001). A second placeholder source with a long title. Press.', url: 'https://example.org/b' },

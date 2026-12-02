@@ -5,17 +5,9 @@ ASTR 2000 (cultural astronomy), Fall 2026.
 
 You start on the floor of a sandstone rock shelter next to a small fire. Overhead is a
 reconstruction of a Diné star ceiling. A guided walk goes over the ceiling, then the rock
-fades out and you see the real night sky over the Canyon de Chelly area, where ten Diné
+fades out and you see the real night sky over the Canyon de Chelly area, where four Diné
 constellations can be clicked. Each one opens a note with a reference picture, a short
 summary, a longer story section and numbered sources.
-
-## The claim
-
-Diné star ceilings are not star maps. Researchers who have studied the roughly 80 known
-star ceilings have not found real constellations in them, only scattered cross-shaped stars.
-The most common explanation is that they bring the power of the stars into a place, for
-protection. The Diné constellations themselves are in the sky and in the stories told about
-them in winter. The site shows both and keeps them separate.
 
 ## Run it
 

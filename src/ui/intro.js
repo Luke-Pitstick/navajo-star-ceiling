@@ -1,10 +1,10 @@
-// Title screen over the dimmed scene: title, the project's claim, the acknowledgment and two ways
+// Title screen over the dimmed scene: title, the acknowledgment and two ways
 // in. Shows a loading state until experience.ready, and a no-WebGL fallback if it rejects.
 
 import { h, tab, replace, prefersReducedMotion } from './dom.js';
 import { cross, rule } from './icons.js';
 import { attachPaper } from './paper.js';
-import { buildPoiList } from './journal.js';
+import { buildPoiList } from './poi-list.js';
 
 const FONT_WAIT_MS = 900;
 
@@ -28,8 +28,6 @@ export function createIntro(ctx) {
     meta.subtitle ? h('p', { class: 'intro__subtitle', text: meta.subtitle }) : null,
   );
 
-  const claim = h('div', { class: 'claim intro__claim' }, (meta.claim || []).map((p) => h('p', { text: p })));
-
   const seasonBlock = model.inSeason
     ? h('p', { class: 'ack__season' }, 'It is winter, so the star stories are included.')
     : season?.notice?.length
@@ -41,7 +39,7 @@ export function createIntro(ctx) {
     rule(12, true),
     rule(13),
     h('h2', { class: 'ack__title', id: 'intro-ack-title' }, cross(8, 'cross ack__cross'), h('span', { text: 'Acknowledgment' })),
-    ackParagraphs(meta.acknowledgment || []),
+    (meta.acknowledgment || []).map((p) => h('p', { text: p })),
     seasonBlock,
   );
 
@@ -58,7 +56,7 @@ export function createIntro(ctx) {
   );
   const actionsRow = h('div', { class: 'intro__actions' }, begin, explore, status);
 
-  const leaf = h('div', { class: 'intro__leaf' }, h('div', { class: 'intro__grid' }, claim, ack), actionsRow);
+  const leaf = h('div', { class: 'intro__leaf' }, ack, actionsRow);
   const inner = h('div', { class: 'intro__inner' }, masthead, leaf);
   const el = h('section', { class: 'intro is-fonts-pending', 'aria-labelledby': 'intro-title' }, inner);
   ctx.layer.append(el);
@@ -88,10 +86,7 @@ export function createIntro(ctx) {
     if (walk) actions.startTour(0);
     else {
       requestAnimationFrame(() => {
-        const target = store.get().journalOpen
-          ? document.getElementById('journal-title')
-          : document.querySelector('.journal__spine:not([hidden])') || document.querySelector('.top-bar__tab');
-        target?.focus({ preventScroll: true });
+        document.querySelector('.top-bar__tab')?.focus({ preventScroll: true });
       });
     }
   }
@@ -115,10 +110,9 @@ export function createIntro(ctx) {
         h('p', { text: 'You can still read every note below, with its picture and sources.' }),
         rule(21),
       ),
-      h('div', { class: 'intro__grid' }, claim, ack),
+      ack,
       h('div', { class: 'intro__fallback' }, h('h2', { class: 'intro__fallback-title', text: 'All the notes' }), list),
     );
-    store.set({ journalOpen: false });
   }
 
   store.subscribe((s) => {
@@ -140,25 +134,3 @@ export function createIntro(ctx) {
   });
 }
 
-/**
- * The first paragraph of the acknowledgment always shows; the rest waits behind a disclosure so
- * the claim stays the first thing read.
- * @param {string[]} paragraphs
- */
-function ackParagraphs(paragraphs) {
-  const [first, ...rest] = paragraphs;
-  if (!first) return null;
-  const lead = h('p', { text: first });
-  if (!rest.length) return lead;
-  const label = h('span', { text: 'Read the full acknowledgment' });
-  const more = h(
-    'details',
-    { class: 'disclosure ack__more' },
-    h('summary', {}, label),
-    h('div', { class: 'ack__more-body' }, rest.map((p) => h('p', { text: p }))),
-  );
-  more.addEventListener('toggle', () => {
-    label.textContent = more.open ? 'Show less of the acknowledgment' : 'Read the full acknowledgment';
-  });
-  return [lead, more];
-}

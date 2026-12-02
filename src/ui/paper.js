@@ -9,9 +9,9 @@ let counter = 0;
  * Give an element a hand-cut paper background drawn as a static SVG behind its content. The
  * outline is regenerated (with the same seed) when the element changes size.
  * @param {HTMLElement} el
- * @param {{seed?:number, shadow?:number, tone?:'paper'|'light'}} [opts]
+ * @param {{seed?:number, shadow?:number, tone?:'paper'|'light', smudges?:boolean}} [opts]
  */
-export function attachPaper(el, { seed = 1, shadow = 6, tone = 'paper' } = {}) {
+export function attachPaper(el, { seed = 1, shadow = 6, tone = 'paper', smudges = true } = {}) {
   counter += 1;
   const idSuffix = `${counter}`;
   el.classList.add('has-paper');
@@ -27,7 +27,7 @@ export function attachPaper(el, { seed = 1, shadow = 6, tone = 'paper' } = {}) {
     if (!w || !h || (w === lastW && h === lastH)) return;
     lastW = w;
     lastH = h;
-    const node = svg(paperMarkup(w, h, seed, { shadow, tone, idSuffix }));
+    const node = svg(paperMarkup(w, h, seed, { shadow, tone, smudges, idSuffix }));
     // The panel's children may have been replaced wholesale since the last draw.
     if (current?.parentNode === el) current.replaceWith(node);
     else el.prepend(node);

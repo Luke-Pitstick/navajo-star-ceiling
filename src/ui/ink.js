@@ -254,7 +254,7 @@ export function grainDataUrl() {
  * @param {number} seed
  * @param {{shadow?:number, tone?:'paper'|'light', torn?:boolean, idSuffix:string}} opts
  */
-export function paperMarkup(w, h, seed, { shadow = 6, tone = 'paper', idSuffix }) {
+export function paperMarkup(w, h, seed, { shadow = 6, tone = 'paper', smudges = true, idSuffix }) {
   const rand = rng(seed);
   const pad = 10;
   const pts = cutPaperPoints(w, h, rand, { amp: Math.min(1.6, 0.6 + w / 600), step: between(rand, 55, 90) });
@@ -265,11 +265,12 @@ export function paperMarkup(w, h, seed, { shadow = 6, tone = 'paper', idSuffix }
   // Smoke: a few soft soot stains, mostly toward the bottom edge (the side facing the fire).
   let stains = '';
   const count = 2 + Math.floor(rand() * 3);
+  // The random numbers are drawn even without smudges, so the sheet's frame keeps its shape.
   for (let i = 0; i < count; i += 1) {
     const sx = between(rand, 0, w);
     const sy = rand() < 0.65 ? between(rand, h * 0.7, h) : between(rand, 0, h);
     const sr = between(rand, 40, 120);
-    stains += `<ellipse cx="${r1(sx)}" cy="${r1(sy)}" rx="${r1(sr * 1.4)}" ry="${r1(sr)}" fill="url(#ui-smudge)"/>`;
+    if (smudges) stains += `<ellipse cx="${r1(sx)}" cy="${r1(sy)}" rx="${r1(sr * 1.4)}" ry="${r1(sr)}" fill="url(#ui-smudge)"/>`;
   }
   return `<svg class="paper__svg" width="${w + pad * 2}" height="${h + pad * 2}" viewBox="${-pad} ${-pad} ${w + pad * 2} ${h + pad * 2}" aria-hidden="true" focusable="false">
 <defs><clipPath id="${clip}"><path d="${d}"/></clipPath></defs>

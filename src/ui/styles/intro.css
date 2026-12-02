@@ -87,27 +87,10 @@
 }
 
 .intro__leaf {
-  width: min(100%, 1000px);
+  width: min(100%, 680px);
   padding: clamp(22px, 3.2vw, 42px) clamp(20px, 3.4vw, 46px) clamp(20px, 2.6vw, 32px);
   color: var(--charcoal);
   rotate: -0.35deg;
-}
-
-.intro__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  gap: clamp(22px, 3.4vw, 48px);
-}
-
-/* The claim is the point of the project: set large and readable. */
-.claim p {
-  max-width: 36em;
-  font-size: var(--step-1);
-  line-height: 1.55;
-}
-
-.claim p + p {
-  margin-top: 0.75em;
 }
 
 /* The acknowledgment: distinct but quiet, set off by a pencilled rule. */
@@ -117,6 +100,12 @@
   color: var(--ink-muted);
   font-size: var(--step--1);
   line-height: 1.55;
+}
+
+/* On the title screen the acknowledgment is the only text, so it reads at body size. */
+.intro__ack {
+  color: var(--charcoal);
+  font-size: var(--step-0);
 }
 
 .ack > .ink-rule--v {
@@ -152,20 +141,6 @@
   width: 14px;
   height: 14px;
   color: var(--iron);
-}
-
-.ack__more {
-  margin-top: 0.35rem;
-}
-
-.ack__more > summary {
-  min-height: 40px;
-  color: var(--charcoal);
-  font-size: var(--step--1);
-}
-
-.ack__more-body {
-  padding-bottom: 0.2rem;
 }
 
 .ack__season {
@@ -293,10 +268,6 @@
 }
 
 @media (max-width: 759px) {
-  .intro__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .ack {
     padding: 0;
   }
@@ -314,7 +285,7 @@
     rotate: none;
   }
 
-  /* On a phone the claim runs past the fold; keep the way in within reach while reading. */
+  /* On a phone the acknowledgment can run past the fold; keep the way in within reach while reading. */
   .intro:not(.is-failed) .intro__actions {
     position: sticky;
     bottom: 0;
@@ -345,9 +316,5 @@
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
-  }
-
-  .claim p {
-    font-size: var(--step-0);
   }
 }

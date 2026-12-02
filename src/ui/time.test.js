@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { atNightMinutes, formatNightMinutes, formatSiteTime, nightPosition } from './time.js';
+import { formatEvening, formatSiteTime, nightPosition } from './time.js';
 
 // The site clock is fixed at UTC-7, as briefed (see SITE_UTC_OFFSET_MINUTES in time.js).
 describe('site time', () => {
@@ -19,12 +19,8 @@ describe('site time', () => {
     expect(nightPosition(new Date('2027-01-01T09:00:00Z')).evening).toEqual({ year: 2026, month: 12, day: 31 });
   });
 
-  it('round-trips slider minutes', () => {
-    const evening = { year: 2026, month: 3, day: 21 };
-    const date = atNightMinutes(evening, 450);
-    expect(nightPosition(date)).toEqual({ evening, minutes: 450, isNight: true });
-    expect(formatNightMinutes(0)).toBe('6 pm');
-    expect(formatNightMinutes(360)).toBe('12 am');
-    expect(formatNightMinutes(720)).toBe('6 am');
+  it('names the evening a night began on', () => {
+    const late = nightPosition(new Date('2026-12-03T11:30:00Z')); // 4:30 am Dec 3
+    expect(formatEvening(late.evening)).toBe('Wed, December 2');
   });
 });

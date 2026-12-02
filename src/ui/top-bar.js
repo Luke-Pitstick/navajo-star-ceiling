@@ -11,16 +11,6 @@ export function createTopBar(ctx) {
     icon('walk'),
     h('span', { class: 'top-bar__label', text: 'Guided walk' }),
   );
-  const journal = tab(
-    {
-      class: 'top-bar__tab top-bar__journal',
-      'aria-expanded': 'false',
-      'aria-controls': 'ui-journal',
-      onClick: () => actions.setJournalOpen(!store.get().journalOpen),
-    },
-    icon('journal'),
-    h('span', { class: 'top-bar__label', text: 'Journal' }),
-  );
   const sources = tab(
     { class: 'top-bar__tab', onClick: (e) => actions.openSources(e.currentTarget) },
     icon('sources'),
@@ -41,17 +31,15 @@ export function createTopBar(ctx) {
       cross(2, 'cross top-bar__cross'),
       h('span', { class: 'top-bar__title', text: content.meta?.title || '' }),
     ),
-    h('nav', { class: 'top-bar__tabs', 'aria-label': 'Site' }, walk, journal, sources, about),
+    h('nav', { class: 'top-bar__tabs', 'aria-label': 'Site' }, walk, sources, about),
   );
   ctx.layer.append(bar);
 
   store.subscribe((s) => {
     bar.hidden = s.phase === 'intro';
     walk.hidden = s.phase === 'failed';
-    journal.hidden = s.phase === 'failed';
-    journal.setAttribute('aria-expanded', String(s.journalOpen));
     walk.querySelector('.top-bar__label').textContent = s.tourIndex >= 0 ? 'Restart the walk' : 'Guided walk';
   });
 
-  return { el: bar, journalButton: journal };
+  return { el: bar };
 }

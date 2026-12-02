@@ -61,13 +61,10 @@ export const initialState = {
   openPoi: null,
   /** Id the scene reports as focused. */
   focusedPoi: null,
-  /** Highlight set by the walk; journal hover restores to this. */
+  /** Highlight set by the walk. */
   baseHighlight: null,
   time: null,
-  timeLapse: false,
   ceiling: 1,
-  journalOpen: false,
-  skyOpen: false,
   /** Name of the open modal dialog, or null. */
   modal: null,
   narrow: false,

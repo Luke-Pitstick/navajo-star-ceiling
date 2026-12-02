@@ -54,6 +54,5 @@ export function seasonalView(poi, inSeason) {
   return {
     withheld,
     summary: withheld ? poi.offSeasonSummary || '' : poi.summary,
-    story: withheld ? [] : poi.story || [],
   };
 }

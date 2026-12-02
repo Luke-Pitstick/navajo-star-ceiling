@@ -34,7 +34,7 @@ export function createMockExperience({ canvas, labelLayer, content, options = ne
 
   const state = {
     time: new Date(content.site.initialTime),
-    rate: 1,
+    rate: 0,
     ceiling: 1,
     focused: null,
     framing: { x: 0.5, y: 0.5 },
@@ -77,7 +77,7 @@ export function createMockExperience({ canvas, labelLayer, content, options = ne
     e.textContent = poi.englishName;
     b.append(n, e);
     b.style.pointerEvents = 'auto';
-    // As in src/scene/labels.js: pointer targets only; keyboard users reach POIs via the journal.
+    // As in src/scene/labels.js: pointer targets only.
     b.tabIndex = -1;
     b.setAttribute('aria-hidden', 'true');
     b.addEventListener('click', () => {

@@ -308,7 +308,7 @@ a:hover {
   transform: translateY(1px) rotate(-6deg);
 }
 
-/* A pencilled disclosure: a painted cross that turns when opened (story, acknowledgment). */
+/* A pencilled disclosure: a painted cross that turns when opened (acknowledgment). */
 .disclosure > summary {
   display: inline-flex;
   align-items: center;
@@ -351,7 +351,6 @@ a:hover {
 /* Paper scrollbars */
 .note__scroll,
 .dialog__body,
-.journal__panel,
 .tour__body {
   scrollbar-width: thin;
   scrollbar-color: rgb(28 22 18 / 0.55) transparent;

@@ -52,16 +52,6 @@
   rotate: 0.6deg;
 }
 
-.top-bar__journal {
-  display: none;
-}
-
-@media (max-width: 899px) {
-  .top-bar__journal {
-    display: inline-flex;
-  }
-}
-
 @media (max-width: 719px) {
   .top-bar {
     padding-top: 10px;

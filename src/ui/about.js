@@ -1,4 +1,4 @@
-// About dialog: what the project is, its claim, and the acknowledgment.
+// About dialog: what the project is and the acknowledgment.
 
 import { h } from './dom.js';
 import { createModal } from './modal.js';
@@ -12,9 +12,6 @@ export function createAbout(ctx) {
   modal.body.append(
     ...(meta.about || []).map((p) => h('p', { text: p })),
     divider(4),
-    h('h3', { class: 'dialog__subhead', text: 'The claim' }),
-    h('div', { class: 'claim claim--dialog' }, (meta.claim || []).map((p) => h('p', { text: p }))),
-    divider(6),
     h('h3', { class: 'dialog__subhead', text: 'Acknowledgment' }),
     h('div', { class: 'ack ack--dialog' }, (meta.acknowledgment || []).map((p) => h('p', { text: p }))),
   );
