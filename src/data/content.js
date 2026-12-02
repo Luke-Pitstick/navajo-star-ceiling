@@ -34,30 +34,30 @@ const sootPatches = [
 const content = {
   meta: {
     title: 'Under the Star Ceiling',
-    subtitle: 'A Diné (Navajo) sky, painted on stone and read overhead',
+    subtitle: 'An interactive look at a Navajo star ceiling and the night sky above it',
     claim: [
-      'A Diné (Navajo) star ceiling is not a map of the sky. On the ceilings of about eighty rock shelters in the Four Corners country, most of them around Canyon de Chelly, Diné people stamped small cross-shaped stars in black, white and red. Researchers who have studied them find scattered fields of stars, not constellations: a piece of the starry sky, and most likely its protective power, brought down onto stone.',
-      'The map is kept somewhere else: in the sky itself, and in the teachings told beneath it on winter nights. This project rebuilds one documented ceiling, the Many Stars ceiling in Canyon del Muerto, then lets the stone fall away so you can read the sky above it as Diné educators have published it. A family circles a hearth fire in the north. A star cluster sets the planting calendar. An elder and a young man never meet.',
+      'Diné (Navajo) star ceilings are rock shelter ceilings painted with small cross-shaped stars. About 80 are known in the Four Corners area, most of them in and around Canyon de Chelly. People often assume they are star maps, but researchers who have studied them have not found real constellations in them. The stars are scattered. The most common explanation is that they were meant to bring the power of the stars into a place, for protection.',
+      'The Diné constellations themselves are in the sky, and in the stories told about them in winter. This site rebuilds one documented ceiling, the Many Stars ceiling in Canyon del Muerto. Partway through, the rock fades out and you see the real sky over the canyon, with ten Diné constellations and star names as Diné educators have published them.',
     ],
     acknowledgment: [
-      'This is a student project by a non-Diné author. It uses only what Diné educators and researchers have chosen to publish, above all Nancy C. Maryboy and David H. Begay of the Indigenous Education Institute. No Diné person or institution reviewed or endorsed it, and any mistakes are the author’s.',
-      'Star teachings differ from family to family and clan to clan. Where this site says "one telling", other tellings exist, and none is the single correct one.',
-      'The shelter is an artistic reconstruction, not a survey. Real star ceilings are protected places on Navajo Nation land, and their locations are left out on purpose. Canyon de Chelly is a living community that visitors enter only with an authorized Navajo guide.',
+      'I am not Diné, and this is a student project. Everything here comes from material that Diné educators and researchers chose to publish, mainly the work of Nancy C. Maryboy and David H. Begay of the Indigenous Education Institute. No Diné person or organization reviewed this site. Any mistakes are mine.',
+      'Star stories vary between families and clans. When a note says "one telling", there are other versions too, and the one given here is not more correct than the others.',
+      'The shelter is my reconstruction, not a survey of a real site. Star ceilings are protected sites on Navajo Nation land, so I left out their exact locations. Canyon de Chelly is also a place where people live, and visitors can only go into the canyon with an authorized Navajo guide.',
     ],
     about: [
-      'Made for ASTR 2000 (cultural astronomy), Fall 2026, as an interactive alternative to a drawing or a diorama: a place you can sit in and look around, with the sources one click away.',
-      'What is accurate: the star positions (8,920 stars from the HYG catalog, drawn for latitude 36.15 north, the Canyon de Chelly region), the way the sky turns through a night and a year, the Western identification of each Diné constellation as published by Maryboy, Begay and Teren, and the description of star ceilings in the archaeological literature.',
-      'What is simplified: the sky is always shown fully dark, with no Moon, planets or twilight. Star positions are for the year 2000 and ignore the slow drift of precession. Each constellation is marked only by its brightest stars, with plain connecting lines drawn for this project; the full Diné figures are larger, and published drawings of them differ.',
-      'What is invented: the shape of the shelter, the number and placement of the painted stars, and the fire. No measured plan of the Many Stars ceiling has been published. The reconstruction follows published descriptions and Von Del Chamberlain’s photographs of the real ceiling, which appear in the ceiling notes. Every guess is labelled where it appears.',
-      'What is left out: constellations whose positions Diné elders asked not to be pinned down, anything ceremonial, sandpainting designs, and the copyrighted constellation paintings by Diné artist Melvin Bainbridge. Several less documented constellations, among them Thunder, Bear and Big Snake, are not shown because the sources read for this project do not locate them precisely enough.',
-      'Spellings follow the 2017 guide by Maryboy, Begay and Teren. Other published spellings exist. Research notes for every claim, including which sources were read in full and which only in summary, are in the project repository.',
+      'I made this for ASTR 2000 (cultural astronomy) in Fall 2026. I chose an interactive 3D scene over a poster or a model because you can sit inside the shelter, look up and click on things, and the sources are right there in each note.',
+      'Accurate: the star positions (8,920 stars from the HYG catalog, placed for latitude 36.15 north, near Canyon de Chelly), how the sky moves over a night and over a year, which Western stars each Diné constellation matches according to Maryboy, Begay and Teren, and how star ceilings are described in the archaeology papers.',
+      'Simplified: the sky is always dark, with no Moon, planets or twilight. Star positions are for the year 2000, so they ignore precession. Each constellation is marked with only its brightest stars and simple lines I drew myself. The full Diné figures are bigger, and published drawings of them don’t all match.',
+      'Made up: the shape of the shelter, how many painted stars there are and where they go, and the fire. Nobody has published a measured plan of the Many Stars ceiling. I based the reconstruction on written descriptions and on Von Del Chamberlain’s photographs of the real ceiling, which are shown in the ceiling notes. The notes say where I had to guess.',
+      'Left out: constellations that Diné elders asked not to be located exactly, anything ceremonial, sandpaintings, and Diné artist Melvin Bainbridge’s copyrighted constellation paintings. I also left out some constellations, such as Thunder, Bear and Big Snake, because my sources don’t say clearly enough which stars they use.',
+      'Navajo spellings follow Maryboy, Begay and Teren (2017). Other spellings are also in print. My research notes, including which sources I read in full and which I only saw summarized, are in the project’s GitHub repository.',
     ],
     storySeason: {
       start: { month: 10, day: 1 },
       end: { month: 2, day: 29 },
       notice: [
-        'In Diné tradition the stories of the Sun, Moon and stars are winter stories, shared from about the end of September until the first thunder of spring.',
-        'Out of respect for that practice, the teachings on this site are put away outside those months. The stars, their names and the painted ceiling are still here. Come back in winter to read the rest.',
+        'In Diné tradition, stories about the Sun, Moon and stars are told in winter, from about late September until the first thunder in spring.',
+        'To respect that, this site hides the stories outside those months. The star names, the astronomy and the painted ceiling are still here. The stories come back in winter.',
       ],
     },
   },
@@ -71,7 +71,7 @@ const content = {
 
   ceiling: {
     name: 'Many Stars star ceiling, Canyon del Muerto (reconstruction)',
-    note: 'An artistic reconstruction based on published descriptions and archive photographs. The count and positions of the stars are this project’s choices, not measurements.',
+    note: 'A reconstruction based on published descriptions and archive photos. The number of stars and where they sit are my choices, not measurements.',
     sootPatches,
     paintedStars: buildPaintedCeiling({ count: 260, seed: 1864, sootPatches }),
   },
@@ -86,17 +86,11 @@ const content = {
       englishName: 'The painted stars',
       ceilingPosition: { x: -0.2, y: 0.05 },
       summary:
-        'Each small cross is a star. Diné people painted or stamped them on the ceilings of natural rock shelters across the Four Corners country. About 80 star ceilings are known, roughly two thirds of them in Canyon de Chelly National Monument.',
+        'Each small cross is a star. Diné people painted or stamped them onto the ceilings of rock shelters around the Four Corners. They are usually equal-armed crosses 3 to 5 inches wide, in black, red or white. About 80 star ceilings are known, and around two thirds of them are in Canyon de Chelly National Monument.',
       story: [
-        'A typical star is an equal-armed cross 3 to 5 inches across. Most are black, red or white, and ceilings around Canyon de Chelly are usually black and white. A site can hold one star or several hundred.',
-        'Older writing calls these places "planetaria". Researchers now say "star ceilings", because the old name assumed the crosses chart constellations. No Navajo-language name for them is recorded in the literature.',
-        'What you see here is a reconstruction. No measured plan of this ceiling has been published, so the number of stars (260) and the spot where each one sits are this project’s choices, guided by published descriptions and by Von Del Chamberlain’s photographs, one of which is shown here.',
-      ],
-      facts: [
-        { label: 'Shape', value: 'Equal-armed cross, 3 to 5 inches across' },
-        { label: 'Colors', value: 'Black, red or white; rarely orange, yellow or green' },
-        { label: 'Known sites', value: 'About 80, two thirds in Canyon de Chelly National Monument' },
-        { label: 'First described', value: '1951, by David De Harport' },
+        'The ceilings around Canyon de Chelly are mostly black and white. A few stars are orange, yellow or green, but that is rare. One site might have a single star and another might have several hundred. The first published description was by David De Harport in 1951.',
+        'Older papers call these sites "planetaria". Researchers now call them "star ceilings", since the old name assumed the crosses were mapping constellations. I couldn’t find a recorded Navajo name for them.',
+        'The ceiling in this scene is a reconstruction. There is no published measured plan of it, so I picked the number of stars (260) and where they go, using written descriptions and Von Del Chamberlain’s photos as a guide. One of his photos is shown above.',
       ],
       image: {
         src: 'images/ceiling/many-stars-ceiling.jpg',
@@ -126,23 +120,14 @@ const content = {
       layer: 'ceiling',
       kind: 'ceilingFeature',
       navajoName: '',
-      englishName: 'White on black, black on white',
+      englishName: 'Black and white stars',
       ceilingPosition: { x: 0.24, y: 0.22 },
       summary:
-        'This reconstruction follows the Many Stars star ceiling in Canyon del Muerto. One part of that ceiling carries white stars on a black field, the next carries black stars on pale rock, and the two fields run together across overlapping layers of stone.',
+        'This reconstruction is based on the Many Stars ceiling in Canyon del Muerto, part of Canyon de Chelly National Monument. One section has white stars on a black background. The next has black stars on pale rock. The two sections run into each other across overlapping layers of stone.',
       story: [
-        'Astronomer E. C. Krupp picks out Many Stars as the most striking star ceiling and describes this two-part design. It is also the ceiling chosen to illustrate star ceilings in the study of astronomical heritage prepared by ICOMOS and the International Astronomical Union.',
-        'In the photograph the black field looks like smoke-blackened rock with white stars stamped on top of it. That reading is this project’s own observation from the photographs, not a published finding.',
-        'Many Stars was documented by Von Del Chamberlain, who studied star ceilings from the 1970s onward. No star count, measurements or date for it have been published, and its location is deliberately given here only to the level of the canyon.',
-      ],
-      facts: [
-        { label: 'Where', value: 'Canyon del Muerto, Canyon de Chelly National Monument, Navajo Nation' },
-        { label: 'Other names', value: 'Many Stars Cave; "Middle Trail" star ceiling' },
-        { label: 'Documented by', value: 'Von Del Chamberlain, photographs from the 1990s' },
-        {
-          label: 'Likely age',
-          value: 'Not dated. Canyon de Chelly ceilings in general: early 1800s to 1864, a few crosses as late as about 1920',
-        },
+        'E. C. Krupp calls Many Stars the most striking star ceiling and describes this two-part design. It is also the example used for star ceilings in the astronomical heritage study by ICOMOS and the International Astronomical Union. It is sometimes called Many Stars Cave or the "Middle Trail" star ceiling.',
+        'In the photos, the black section looks like rock darkened by smoke, with white stars stamped over it. That is my own reading of the photos. I didn’t find it in any published source.',
+        'Von Del Chamberlain studied star ceilings starting in the 1970s and photographed this one in the 1990s. Nobody has published a star count, measurements or a date for it. Ceilings around Canyon de Chelly in general date from the early 1800s to 1864, with a few crosses added as late as about 1920. I only give its location down to the canyon, on purpose.',
       ],
       image: {
         src: 'images/ceiling/many-stars-two-fields.jpg',
@@ -164,19 +149,14 @@ const content = {
       layer: 'ceiling',
       kind: 'ceilingFeature',
       navajoName: '',
-      englishName: 'Stamped from below',
+      englishName: 'How they were made',
       ceilingPosition: { x: -0.5, y: -0.45 },
       summary:
-        'Many star ceilings are far out of reach, some more than 50 feet above the shelter floor. Geographer Stephen Jett concluded that many or most of the crosses were printed with stamps made from yucca leaves or other materials, not painted by hand.',
+        'Many star ceilings are too high to reach. At some sites the stars are more than 50 feet (15 m) above the floor, and about 20 m has been reported. Geographer Stephen Jett concluded that many or most of the crosses were printed with stamps made from yucca leaves or other materials, instead of being painted by hand.',
       story: [
-        'For a low ceiling the stamp could be fixed to a long pole. For a high one, a paint-loaded stamp was fastened to an arrow and shot at the rock. Earlier writers had assumed ladders or scaffolds.',
-        'The method matters for what the ceilings mean. A stamp on a pole or an arrow cannot be aimed with much precision, as archaeoastronomer Clive Ruggles points out, which is one reason to doubt that the crosses were laid out as careful star charts.',
-        'Look closely at the photograph and you will find crosses in both plus and x positions, some with doubled arms where a stamp seems to have struck twice. The reconstruction overhead copies those details.',
-      ],
-      facts: [
-        { label: 'Height', value: 'At other sites, more than 50 feet (15 m) up; about 20 m is reported' },
-        { label: 'Tools', value: 'Stamps of yucca leaf and other materials, on poles or arrows' },
-        { label: 'Pigments', value: 'No chemical analysis has been published' },
+        'For a low ceiling, the stamp could be tied to a long pole. For a high one, a stamp loaded with paint was tied to an arrow and shot at the rock. Earlier writers had guessed that ladders or scaffolding were used. No chemical analysis of the paint has been published.',
+        'This matters for what the ceilings mean. Archaeoastronomer Clive Ruggles points out that you can’t aim a stamp on a pole or an arrow very precisely. That is one reason to doubt the crosses were carefully placed star charts.',
+        'In the photo, some crosses are turned like a plus sign and some like an x. A few have doubled arms, as if the stamp hit twice. I copied those details in the reconstruction.',
       ],
       image: {
         src: 'images/ceiling/many-stars-stamped-detail.jpg',
@@ -198,16 +178,11 @@ const content = {
       englishName: 'Not a star map',
       ceilingPosition: { x: 0.3, y: -0.3 },
       summary:
-        'Try to find the Big Dipper up here. You will not. Specialists who have studied star ceilings conclude that they do not chart real constellations. The heritage study by ICOMOS and the International Astronomical Union calls them "representations of a generic starry sky".',
+        'If you look for the Big Dipper on this ceiling, you won’t find it. Researchers have not accepted any match between a star ceiling and a real constellation. The ICOMOS and IAU heritage study calls them "representations of a generic starry sky". In the 1970s two Canyon de Chelly ceilings were claimed to show constellations, but later researchers disagreed.',
       story: [
-        'They were not always read that way. In the 1970s Claude Britt, and Campbell Grant working with an astronomer, proposed that two Canyon de Chelly ceilings showed constellations, including part of Scorpius. The old name "planetarium" comes from that idea.',
-        'Later researchers, among them Clive Ruggles, Stephen McCluskey, Von Del Chamberlain and E. C. Krupp, found those matches unconvincing. Ray Williamson took a middle view: a few ceilings may hold recognizable patterns, and others clearly do not.',
-        'So this project keeps the two things apart. The crosses overhead are scattered, as they are on the real ceiling. The named Diné constellations are shown only where they are documented, in the sky.',
-      ],
-      facts: [
-        { label: 'Accepted constellation matches', value: 'None' },
-        { label: 'Claimed in the 1970s', value: 'Two Canyon de Chelly sites (Britt; Grant)' },
-        { label: 'Current view', value: 'A generic field of stars' },
+        'The two claims came from Claude Britt and from Campbell Grant, who worked with an astronomer. Both thought they saw constellations, including part of Scorpius. That idea is where the old name "planetarium" comes from.',
+        'Clive Ruggles, Stephen McCluskey, Von Del Chamberlain and E. C. Krupp later found those matches unconvincing. Ray Williamson was somewhere in between. He thought a few ceilings might have recognizable patterns and others clearly don’t.',
+        'That is why this site keeps the two separate. The crosses on the ceiling are scattered like the real ones. The Diné constellations only appear in the sky, where they are documented.',
       ],
       image: {
         src: 'images/ceiling/many-stars-scatter.jpg',
@@ -226,22 +201,14 @@ const content = {
       layer: 'ceiling',
       kind: 'ceilingFeature',
       navajoName: '',
-      englishName: 'Why bring stars down to stone?',
+      englishName: 'Why paint stars on a ceiling?',
       ceilingPosition: { x: 0.05, y: 0.62 },
       summary:
-        'No single explanation is agreed. The leading view, from Von Del Chamberlain and Polly Schaafsma, is that the painted stars were meant to carry the power of the stars themselves into particular places, for protection and healing.',
+        'There isn’t one agreed answer. The most common view, from Von Del Chamberlain and Polly Schaafsma, is that the painted stars brought the power of the real stars into a place, for protection and healing. They were probably made in the 1700s in New Mexico, and from the early 1800s to 1864 around Canyon de Chelly. Their purpose, their dates and whether they are still used are all debated.',
       story: [
-        'Clive Ruggles describes stars as beneficent Holy People and suggests that a ceiling could make a shrine where their healing power could be drawn on, or could protect people nearby from dangers such as falling rock. Stephen Jett linked the practice to protection against witchcraft, yet some of the people he spoke with said crosses were sometimes made simply for amusement.',
-        'Diné voices in the record differ too. In 1973 Claude Britt was told the paintings were still highly sacred and that singers visited them on behalf of patients. A man asked by Ray Williamson declined to discuss them because the subject was secret. A 2010 study says they are not known to be in ritual use today.',
-        'The honest summary is that outsiders do not fully know, and that part of the answer was never theirs to publish.',
-      ],
-      facts: [
-        { label: 'Leading reading', value: 'Star power brought into a place, for protection and healing' },
-        {
-          label: 'When',
-          value: 'Probably the 1700s in New Mexico; early 1800s to 1864 around Canyon de Chelly',
-        },
-        { label: 'Still debated', value: 'Purpose, dating, and whether the sites are still used' },
+        'Clive Ruggles describes the stars as helpful Holy People. He suggests a ceiling could turn a shelter into a shrine where people could draw on their healing power, or could protect people from things like falling rock. Stephen Jett connected the ceilings with protection against witchcraft, but some of the people he talked to said the crosses were sometimes made just for fun.',
+        'Diné accounts in the record differ too. In 1973 Claude Britt was told the paintings were still very sacred and that singers visited them on behalf of patients. A man Ray Williamson asked would not talk about them because the subject was secret. A 2010 study says they are not known to be used in ceremonies today.',
+        'Outside researchers don’t have the full answer, and some of what Diné people know about these places has not been shared publicly.',
       ],
       image: {
         src: 'images/ceiling/ute-raid-panel-shelter.jpg',
@@ -274,16 +241,11 @@ const content = {
       englishName: 'The fire',
       groundAnchor: 'fire',
       summary:
-        'A small open fire of juniper and pinyon, fed with long branches pushed inward as they burn. In a hogan, the traditional Diné home, the fire sits at the center of the floor beneath the smoke hole.',
+        'A small open fire of juniper and pinyon. Long branches get pushed in toward the middle as they burn. In a hogan, the traditional Diné home, the fire is in the center of the floor under the smoke hole, and the door faces east.',
       story: [
-        'This fire is an interpretive choice. No source says fires were kept beneath star ceilings. It is here because the home fire is the image that ties the Diné northern sky together: the North Star is Náhookǫs Bikǫʼ, the Central Fire. Look due north from where you sit and that star stands directly above these flames.',
-        'Torches are left out on purpose. The only firm evidence found for flaming bark bundles in Diné practice is ceremonial, not everyday lighting.',
-        'The hearth in the photograph was recorded inside a hogan around 1900: ash, a few stones, and long pieces of wood fed in from the sides.',
-      ],
-      facts: [
-        { label: 'Fuel', value: 'Juniper and pinyon' },
-        { label: 'In a hogan', value: 'At the center of the floor, under the smoke hole; the door faces east' },
-        { label: 'In the sky', value: 'Náhookǫs Bikǫʼ, the Central Fire (Polaris)' },
+        'I added the fire myself. No source says people kept fires under star ceilings. I put it here because the home fire connects to the Diné northern sky. The North Star is Náhookǫs Bikǫʼ, the Central Fire. If you face due north from where you sit, that star is right above these flames.',
+        'I left out torches on purpose. The only solid evidence I found for burning bark bundles in Diné practice was ceremonial, not everyday light.',
+        'The photo shows a hearth inside a hogan around 1900, with ash, a few stones and long pieces of wood fed in from the sides.',
       ],
       image: {
         src: 'images/setting/hogan-interior-central-fire-c1900.jpg',
@@ -312,18 +274,13 @@ const content = {
       bestTime: '2026-12-01T21:00:00-07:00',
       seasonal: true,
       offSeasonSummary:
-        'Náhookǫs Bikǫʼ is Polaris, the North Star. It stays almost fixed above the northern horizon, at a height equal to the latitude of the observer (about 36 degrees here), while the rest of the sky turns around it.',
+        'Náhookǫs Bikǫʼ is Polaris, the North Star. It stays nearly still above the northern horizon while the rest of the sky turns around it. Its height above the horizon equals your latitude, which is about 36 degrees here. You can see it any night of the year.',
       summary:
-        'Náhookǫs Bikǫʼ, the Central Fire, is Polaris. Diné educators Nancy Maryboy and David Begay explain that it stands for the fire at the center of a hogan, and because it does not move it gives stability to the cosmic home.',
+        'Náhookǫs Bikǫʼ, the Central Fire, is Polaris, the North Star. Diné educators Nancy Maryboy and David Begay explain that it stands for the fire in the center of a hogan. Since it doesn’t move, it stands for stability and balance in the home. You can find it due north any night of the year.',
       story: [
-        'Two constellations, the Male and Female Revolving Ones, circle this fire the way a family gathers around the hearth. Maryboy and Begay describe the three together as a single constellation, joined by the fire between them.',
-        'In a telling by Irvin K. James, First Man and First Woman set their two star patterns in the northern sky with their own fire hearth between them. In other tellings Coyote claimed the North Star for himself.',
-        'The word náhookǫs also names the direction north.',
-      ],
-      facts: [
-        { label: 'Western sky', value: 'Polaris (Alpha Ursae Minoris)' },
-        { label: 'When to look', value: 'Any night of the year, due north' },
-        { label: 'Stands for', value: 'Stability, balance and the home fire' },
+        'The Male and Female Revolving Ones circle this fire like a family sitting around the hearth. Maryboy and Begay describe all three as one constellation, connected by the fire in the middle.',
+        'In a telling by Irvin K. James, First Man and First Woman put their two star patterns in the northern sky with their own fire between them. In other tellings, Coyote claimed the North Star for himself.',
+        'The word náhookǫs also means north.',
       ],
       image: {
         src: 'images/sky/polaris-star-trails.jpg',
@@ -356,18 +313,13 @@ const content = {
       bestTime: '2026-12-02T04:30:00-07:00',
       seasonal: true,
       offSeasonSummary:
-        'Náhookǫs Biʼkąʼ is built around the Big Dipper, the seven bright stars of Ursa Major. From this latitude it never fully sets. It circles Polaris once a day, low over the northern horizon on early winter evenings and high overhead in spring.',
+        'Náhookǫs Biʼkąʼ is based on the Big Dipper, the seven bright stars in Ursa Major. From this latitude it never fully sets. It circles Polaris once a day. On early winter evenings it is low in the north, and on spring evenings it is high overhead.',
       summary:
-        'Náhookǫs Biʼkąʼ, the Male Revolving One, is the Diné constellation built around the Big Dipper. Maryboy and Begay describe him as a warrior and leader, a father who protects and provides for his family.',
+        'Náhookǫs Biʼkąʼ, the Male Revolving One, is the Diné constellation made from the seven stars of the Big Dipper. Maryboy and Begay describe him as a warrior and a leader, a father who protects and provides for his family. He is in the north all year and is highest on spring evenings.',
       story: [
-        'His name describes a double motion: he turns over as he travels around the Central Fire. On a December evening he lies low along the northern horizon, and by dawn he has climbed high into the northeast.',
-        'In the telling by Irvin K. James, First Man laid out this pattern with seven stones on a buckskin before it was placed in the north beside the fire hearth. A chanter who spoke with anthropologist Trudy Griffin-Pierce described the two Náhookǫs as a couple at home around their fire, an example of staying close to family and meeting one’s responsibilities.',
-        'Readings differ by ceremonial specialty. Other chanters connected the pair with the bows of the Hero Twins.',
-      ],
-      facts: [
-        { label: 'Western sky', value: 'The Big Dipper (seven stars of Ursa Major)' },
-        { label: 'When to look', value: 'All year in the north; highest on spring evenings' },
-        { label: 'Stands for', value: 'Protection, leadership, providing for family' },
+        'His name refers to two motions. He turns over as he travels around the Central Fire. On a December evening he is low along the northern horizon, and by dawn he has climbed high into the northeast.',
+        'In Irvin K. James’s telling, First Man laid out this pattern with seven stones on a buckskin before it was placed in the north next to the fire. A chanter who talked with anthropologist Trudy Griffin-Pierce described the two Náhookǫs as a couple at home around their fire. He used them as an example of staying close to family and taking care of your responsibilities.',
+        'Different ceremonial specialists read them differently. Other chanters connected the pair with the bows of the Hero Twins.',
       ],
       image: {
         src: 'images/sky/big-dipper.jpg',
@@ -397,18 +349,12 @@ const content = {
       bestTime: '2026-12-01T21:00:00-07:00',
       seasonal: true,
       offSeasonSummary:
-        'Náhookǫs Biʼáád is usually identified as Cassiopeia, the W-shaped group of five stars on the opposite side of Polaris from the Big Dipper. A minority of published sources identify it as the Little Dipper. From this latitude it never fully sets.',
+        'Náhookǫs Biʼáád is usually identified as Cassiopeia, the W-shaped group of five stars on the other side of Polaris from the Big Dipper. A few published sources say it is the Little Dipper instead. From this latitude it never fully sets.',
       summary:
-        'Náhookǫs Biʼáád, the Female Revolving One, is the partner of the Male Revolving One and is usually identified as Cassiopeia. She stands for motherhood and regeneration, and for stability and harmony in the home.',
+        'Náhookǫs Biʼáád, the Female Revolving One, is the partner of the Male Revolving One. She is usually identified as Cassiopeia, though a few sources say the Little Dipper. She stands for motherhood, nourishment and a stable home. She is highest on autumn and early winter evenings.',
       story: [
-        'She circles the Central Fire on the side opposite her partner, so that when one is low the other is high. Where he carries a bow and arrow, her tools are the grinding stone and the stirring sticks, so that she can always feed her family.',
-        'In the telling by Irvin K. James, First Woman made this pattern from five stones, and the pair were set to revolve around their own fire hearth, the North Star. James adds that the patterns show the proper roles and responsibilities of families.',
-        'Not every source agrees on the stars. A few published accounts place this figure in the Little Dipper.',
-      ],
-      facts: [
-        { label: 'Western sky', value: 'Cassiopeia (five stars in a W); in a few sources, Ursa Minor' },
-        { label: 'When to look', value: 'All year in the north; highest on autumn and early winter evenings' },
-        { label: 'Stands for', value: 'Motherhood, nourishment, stability of the home' },
+        'She circles the Central Fire on the opposite side from her partner, so when one is low the other is high. He carries a bow and arrow. Her tools are the grinding stone and stirring sticks, so she can always feed her family.',
+        'In Irvin K. James’s telling, First Woman made this pattern from five stones, and the two were set to circle their own fire, the North Star. James says the patterns show the roles and responsibilities people have in a family.',
       ],
       image: {
         src: 'images/sky/cassiopeia.jpg',
@@ -426,7 +372,7 @@ const content = {
       layer: 'sky',
       kind: 'constellation',
       navajoName: 'Dilyéhé',
-      englishName: 'Translated several ways, among them Sparkling Seeds',
+      englishName: 'Sparkling Seeds',
       westernName: 'The Pleiades (M45), in Taurus',
       stars: [17702, 17847, 17851, 17608, 17499, 17531, 17573],
       lines: [],
@@ -434,18 +380,13 @@ const content = {
       bestTime: '2026-12-01T21:00:00-07:00',
       seasonal: true,
       offSeasonSummary:
-        'Dilyéhé is the Pleiades, a tight cluster of young blue stars in Taurus. It is in the evening sky from late October to about the end of April, disappears into the evening twilight in early May, and returns before dawn in late June or early July.',
+        'Dilyéhé is the Pleiades, a small, tight cluster of young blue stars in Taurus. It is in the evening sky from late October to about the end of April. In early May it disappears into the evening twilight, and it comes back before dawn in late June or early July.',
       summary:
-        'Dilyéhé is the Pleiades star cluster, the Diné constellation of timekeeping and planting. Corn is planted in the weeks when Dilyéhé is out of sight, from early May until it returns before dawn in late June or early July.',
+        'Dilyéhé is the Pleiades star cluster. The name has been translated a few different ways, including Sparkling Seeds. It is the Diné constellation for timekeeping and planting. Corn is planted while Dilyéhé is out of sight, from early May until it shows up again before dawn in late June or early July. It is in the evening sky from late October to the end of April.',
       story: [
-        'A well-known saying is that Dilyéhé should not see you plant your seeds. Plant before the cluster has set in the west and a late frost may kill the seedlings. Plant after it has come back at dawn and the corn will not ripen before the autumn frost.',
-        'Chanters also read its height as a night clock, timing the songs of all-night ceremonies so that the last one meets the dawn.',
-        'In a telling recorded by Father Berard Haile, Black God stamped his foot until the cluster moved from his ankle to his temple, where it stayed. Other stories speak of a group of boys followed over a hill by a woman, and of a family of several generations.',
-      ],
-      facts: [
-        { label: 'Western sky', value: 'The Pleiades (M45)' },
-        { label: 'When to look', value: 'Evenings from late October to the end of April' },
-        { label: 'Stands for', value: 'Order, right timing, living by the seasons' },
+        'A common saying is that Dilyéhé should not see you plant. If you plant before it sets in the west, a late frost might kill the seedlings. If you plant after it comes back at dawn, the corn won’t ripen before the fall frost.',
+        'Chanters also use how high it is as a clock at night, to time the songs in all-night ceremonies so the last one ends at dawn.',
+        'In a telling recorded by Father Berard Haile, Black God stamped his foot until the cluster moved from his ankle up to his temple, where it stayed. Other stories describe a group of boys followed over a hill by a woman, or a family of several generations.',
       ],
       image: {
         src: 'images/sky/pleiades.jpg',
@@ -479,18 +420,13 @@ const content = {
       bestTime: '2026-12-01T23:30:00-07:00',
       seasonal: true,
       offSeasonSummary:
-        'Átsé Etsʼózí is Orion, the brightest constellation of the winter evening sky, with three stars in a row at its center. It is opposite Scorpius in the sky, so the two are never above the horizon together.',
+        'Átsé Etsʼózí is Orion, the brightest constellation in the winter evening sky, with three stars in a row across its middle. It is on the opposite side of the sky from Scorpius, so the two are never above the horizon at the same time.',
       summary:
-        'Átsé Etsʼózí, the First Slender One, is Orion. Maryboy and Begay describe him as a young man in the prime of life, a warrior with bow and arrow who protects his people.',
+        'Átsé Etsʼózí, the First Slender One, is Orion. Maryboy and Begay describe him as a young man in the prime of his life, a warrior with a bow and arrow who protects his people. Look for him in the south on winter evenings.',
       story: [
-        'He is often spoken of as the son-in-law of Átsé Etsoh, the First Big One, whose stars lie in Scorpius. By traditional rule a son-in-law and a mother-in-law avoid meeting, and the two constellations keep that rule in the sky: as one rises the other has already set.',
-        'Turn the sky to a summer evening and look south for the First Big One. Then come back to winter. You will never catch them together.',
-        'Like Dilyéhé, which rises ahead of him, he is tied to the planting calendar.',
-      ],
-      facts: [
-        { label: 'Western sky', value: 'Orion' },
-        { label: 'When to look', value: 'Winter evenings, in the south' },
-        { label: 'Stands for', value: 'Protection of the people; respect for kinship rules' },
+        'He is often called the son-in-law of Átsé Etsoh, the First Big One, whose stars are in Scorpius. Under traditional rules a son-in-law and his mother-in-law avoid meeting, and these two constellations follow that rule in the sky. When one rises, the other has already set.',
+        'You can check this with "Turn the sky". Set it to a summer evening and find the First Big One low in the south, then go back to winter. They are never up together.',
+        'Like Dilyéhé, which rises just before him, he is connected to the planting calendar.',
       ],
       image: {
         src: 'images/sky/orion.jpg',
@@ -522,18 +458,13 @@ const content = {
       bestTime: '2026-11-20T05:45:00-07:00',
       seasonal: true,
       offSeasonSummary:
-        'Hastiin Sikʼaíʼií includes the small Western constellation Corvus but is much larger, with 32 stars in the Diné figure. Only the five Corvus stars are marked here. It rises before dawn in October and November and is an evening constellation in spring.',
+        'Hastiin Sikʼaíʼií includes the small Western constellation Corvus, but the Diné figure is much bigger, with 32 stars. Only the five Corvus stars are marked here. It rises before dawn in October and November and is in the evening sky in spring.',
       summary:
-        'Hastiin Sikʼaíʼií, the Man with Feet Apart, includes the Western constellation Corvus but is far larger, 32 stars in all. Only its Corvus core is marked here. He stands with his legs planted wide and represents solidarity, strength and the continuity of cycles.',
+        'Hastiin Sikʼaíʼií, the Man with Feet Apart, includes Corvus but is much larger, with 32 stars in all. Only the Corvus part is marked here. He stands with his legs spread wide and represents strength, steadiness and the repeating cycle of the seasons. Look for him before dawn in October and November, or on spring evenings.',
       story: [
-        'He appears before dawn in early October, in the month Maryboy and Begay call the parting of the seasons, and is fully risen by November. His arrival marks the turn from the warm half of the year to the cold, and signals that the major winter ceremonies can begin.',
-        'The sky here is turned to a late November morning just before dawn, when he stands in the southeast.',
-        'A chanter who spoke with Trudy Griffin-Pierce linked him with concentration and searching, like someone who steps outside the hogan, shades his eyes and scans the horizon for a person who has gone away. Some older sources place this figure in Orion.',
-      ],
-      facts: [
-        { label: 'Western sky', value: 'Corvus plus surrounding stars (32 in the Diné figure)' },
-        { label: 'When to look', value: 'Before dawn in October and November; spring evenings' },
-        { label: 'Stands for', value: 'Strength, steadiness, the turning of the seasons' },
+        'He first appears before dawn in early October, in the month Maryboy and Begay call the parting of the seasons, and he is fully up by November. His arrival marks the change from the warm half of the year to the cold half, and means the major winter ceremonies can start.',
+        'The sky here is set to a late November morning just before dawn, when he is in the southeast.',
+        'A chanter who talked with Trudy Griffin-Pierce connected him with concentration and searching, like someone stepping out of the hogan, shading his eyes and looking along the horizon for a person who went away. Some older sources put this figure in Orion.',
       ],
       image: {
         src: 'images/sky/corvus.jpg',
@@ -564,18 +495,13 @@ const content = {
       bestTime: '2026-07-15T21:30:00-07:00',
       seasonal: true,
       offSeasonSummary:
-        'Átsé Etsoh lies in the upper part of Scorpius and neighboring stars, low in the south on summer evenings. It is marked here by the bright stars of the scorpion’s head and by red Antares; published drawings of the full figure differ. It is never above the horizon at the same time as Orion.',
+        'Átsé Etsoh is in the upper part of Scorpius and some nearby stars, low in the south on summer evenings. It is marked here by the bright stars in the scorpion’s head and by red Antares. Published drawings of the full figure don’t all match. It is never up at the same time as Orion.',
       summary:
-        'Átsé Etsoh, the First Big One, is an elder with a cane and a basket of seeds, seen in the upper part of Scorpius. He stands for the wisdom, assurance and stability that come with old age.',
+        'Átsé Etsoh, the First Big One, is an elder with a cane and a basket of seeds. His stars are in the upper part of Scorpius, around red Antares, low in the south on summer evenings. He stands for respect for elders and the wisdom and steadiness that come with age.',
       story: [
-        'Maryboy and Begay explain that his cane gives him strength and steadiness, and that his basket stands for the whole cosmos and for regeneration. A chanter told Trudy Griffin-Pierce that he needs the cane because he is an old man whose limbs are weak.',
-        'He is paired with Átsé Etsʼózí, the First Slender One in Orion, as an in-law. Because in-laws traditionally avoid one another, the two are never in the sky together.',
-        'He is marked here by the head of the scorpion and by red Antares. Published drawings of the full figure do not agree on every star.',
-      ],
-      facts: [
-        { label: 'Western sky', value: 'Upper Scorpius, with Antares' },
-        { label: 'When to look', value: 'Summer evenings, low in the south' },
-        { label: 'Stands for', value: 'Respect for elders and the wisdom of old age' },
+        'Maryboy and Begay say his cane gives him strength and balance, and his basket stands for the whole universe and for renewal. A chanter told Trudy Griffin-Pierce that he needs the cane because he is old and his legs are weak.',
+        'He is the in-law of Átsé Etsʼózí, the First Slender One in Orion. In-laws traditionally avoid each other, so the two are never in the sky together.',
+        'I marked him with the head of the scorpion and Antares. Published drawings of the full figure don’t agree on every star.',
       ],
       image: {
         src: 'images/sky/scorpius.jpg',
@@ -605,18 +531,13 @@ const content = {
       bestTime: '2026-07-15T22:30:00-07:00',
       seasonal: true,
       offSeasonSummary:
-        'Gah Heetʼeʼii is usually identified as the hooked tail of Scorpius (Shaula, Lesath, and Kappa and Iota Scorpii), very low in the south on summer and early fall evenings. Some older sources place it in Canis Major.',
+        'Gah Heetʼeʼii is usually identified as the hooked tail of Scorpius (Shaula, Lesath, and Kappa and Iota Scorpii). It sits very low in the south on summer and early fall evenings. Some older sources put it in Canis Major instead.',
       summary:
-        'Gah Heetʼeʼii, Rabbit Tracks, is the hooked tail of Scorpius, seen as the prints a running rabbit leaves on the ground. The way the pattern tilts through the season told hunters when hunting could begin.',
+        'Gah Heetʼeʼii, Rabbit Tracks, is the curved tail of Scorpius, seen as the footprints a running rabbit leaves. It sits very low in the south on summer and early fall evenings. The way it tilts over the season told hunters when hunting could start, and the teaching is about holding back and taking care of the animals people depend on.',
       story: [
-        'Maryboy and Begay give the teaching this way: when Rabbit Tracks tips onto its side in early fall, the fawns born that year are old enough to survive, and deer hunting can open. Until then the animals are left alone.',
-        'The chanter Hosteen Klah, as recorded by Franc Newcomb, said the same: hunters put away their bows while the constellation stood upright, because young deer and antelope still depended on their mothers.',
-        'From this latitude the tracks never climb far above the southern horizon. Some older sources place the figure in Canis Major.',
-      ],
-      facts: [
-        { label: 'Western sky', value: 'Tail of Scorpius (Shaula, Lesath, Kappa and Iota Scorpii)' },
-        { label: 'When to look', value: 'Summer and early fall evenings, very low in the south' },
-        { label: 'Stands for', value: 'Restraint in hunting; care for the animals that feed people' },
+        'Maryboy and Begay explain it like this. When Rabbit Tracks tips onto its side in early fall, the fawns born that year are old enough to survive, and deer hunting can begin. Until then the animals are left alone.',
+        'The chanter Hosteen Klah, as recorded by Franc Newcomb, said the same thing. Hunters put away their bows while the constellation stood upright, because young deer and antelope still needed their mothers.',
+        'From this latitude the tracks never get very far above the southern horizon. Some older sources place the figure in Canis Major.',
       ],
       image: {
         src: 'images/sky/scorpius.jpg',
@@ -641,17 +562,12 @@ const content = {
       bestTime: '2026-08-01T22:00:00-07:00',
       seasonal: true,
       offSeasonSummary:
-        'Yikáísdáhá is the Milky Way, the band of light from the disk of our own galaxy. It is visible in every season and is brightest toward Sagittarius and Scorpius on summer evenings. Before dawn in mid January it lies all the way around the horizon.',
+        'Yikáísdáhá is the Milky Way, the band of light from the disk of our own galaxy. You can see it in every season. It is brightest toward Sagittarius and Scorpius on summer evenings. Before dawn in mid January it lies all the way around the horizon.',
       summary:
-        'Yikáísdáhá, That Which Awaits the Dawn, is the Milky Way. Maryboy and Begay count it as the last of the eight main Diné constellations and say it stands for completeness and wholeness.',
+        'Yikáísdáhá, That Which Awaits the Dawn, is the Milky Way. Maryboy and Begay count it as the last of the eight main Diné constellations and say it stands for completeness. It is up all year and is brightest on summer evenings in the south.',
       story: [
-        'Its name comes from the way its position shifts through the night and the year and tells when dawn is near. Chanters told Trudy Griffin-Pierce that it seems to glow more brightly just before daybreak. Before dawn in mid January the whole band lies along the horizon, so that it can be seen in every direction at once.',
-        'Published tellings give it different origins. In the version recorded by Father Berard Haile, Black God sprinkled it across the sky after he had placed the constellations. In a retelling by the Natural History Museum of Utah, it formed when Coyote flung the leftover star material upward.',
-      ],
-      facts: [
-        { label: 'Western sky', value: 'The Milky Way' },
-        { label: 'When to look', value: 'All year; brightest on summer evenings in the south' },
-        { label: 'Stands for', value: 'Completeness; the approach of dawn' },
+        'The name comes from how its position changes through the night and the year, which tells you when dawn is close. Chanters told Trudy Griffin-Pierce that it seems to get brighter just before sunrise. Before dawn in mid January the whole band lies along the horizon, so you can see it in every direction.',
+        'Published stories give it different origins. In the version recorded by Father Berard Haile, Black God sprinkled it across the sky after placing the constellations. In a retelling from the Natural History Museum of Utah, it formed when Coyote threw the leftover star material into the sky.',
       ],
       image: {
         src: 'images/sky/milky-way.jpg',
@@ -677,18 +593,13 @@ const content = {
       bestTime: '2026-12-22T00:40:00-07:00',
       seasonal: true,
       offSeasonSummary:
-        'Maʼii Bizǫʼ is usually identified as Canopus, the second brightest star in the night sky. From this latitude it rises barely one degree above the southern horizon, for a short time around midnight near the winter solstice. Which star is meant is still debated.',
+        'Maʼii Bizǫʼ is usually identified as Canopus, the second brightest star in the night sky. From this latitude it only gets about one degree above the southern horizon, for a short time around midnight near the winter solstice. People still debate which star is meant.',
       summary:
-        'Maʼii Bizǫʼ is the Coyote Star, usually identified as Canopus. From Diné country it barely clears the southern horizon, for a short while around midnight near the winter solstice. In the star-placing story, Coyote set this one star in the south and named it for himself.',
+        'Maʼii Bizǫʼ, the Coyote Star, is usually identified as Canopus. From Diné country it barely clears the horizon, about one degree up, due south around midnight in late December. In the star-placing story, Coyote put this one star in the south and named it after himself.',
       story: [
-        'As Maryboy and Begay tell it, the Holy People were building the constellations out of crystals, and Haashchʼééshzhiní, Black God, was setting each star in place with care. Coyote asked to help. He put one star in the south and claimed it, placed a few more, and then lost patience. When no one was watching he seized the buckskin that held the remaining crystals and flung it upward.',
-        'That is why most of the stars are scattered, with no names and no constellation, while only the ones placed deliberately carry teachings. Maryboy and Begay add that Coyote’s disorder is part of how a larger order comes about.',
-        'Other tellings name First Man and First Woman as the ones who placed the stars. And true to his character, Coyote left confusion behind: as Trudy Griffin-Pierce notes, people still debate which star is really his.',
-      ],
-      facts: [
-        { label: 'Western sky', value: 'Canopus (Alpha Carinae), in most sources' },
-        { label: 'When to look', value: 'Around midnight in late December, due south on the horizon' },
-        { label: 'Height here', value: 'About 1 degree above a flat horizon at best' },
+        'Maryboy and Begay tell it like this. The Holy People were making the constellations out of crystals, and Haashchʼééshzhiní, Black God, was carefully setting each star in place. Coyote asked to help. He put one star in the south and claimed it, placed a few more, and then got impatient. When no one was looking he grabbed the buckskin holding the rest of the crystals and threw it into the sky.',
+        'That is why most stars are scattered, with no names and no constellation, and only the ones placed carefully have teachings. Maryboy and Begay add that Coyote’s mess is part of how a bigger order comes about.',
+        'Other tellings say First Man and First Woman placed the stars. Trudy Griffin-Pierce notes that people still argue about which star is actually Coyote’s.',
       ],
       image: {
         src: 'images/sky/canopus-carina.jpg',
@@ -713,10 +624,10 @@ const content = {
   tour: [
     {
       id: 'arrive',
-      title: 'A fire under stone',
+      title: 'In the shelter',
       body: [
-        'It is a winter night in the Canyon de Chelly country, in Diné Bikéyah, the Navajo homeland. You are sitting on the sandy floor of a rock shelter beside a small fire of juniper and pinyon.',
-        'The shelter is a reconstruction, built from published descriptions of one real place. Drag to look around, then go on.',
+        'It’s a winter night near Canyon de Chelly, in Diné Bikéyah, the Navajo homeland. You’re sitting on the sandy floor of a rock shelter next to a small fire of juniper and pinyon.',
+        'The shelter is a reconstruction based on published descriptions of one real site. Drag to look around, then click Next.',
       ],
       view: { azimuthDeg: 0, altitudeDeg: -2, fovDeg: 78 },
       ceiling: 1,
@@ -726,8 +637,8 @@ const content = {
       id: 'look-up',
       title: 'Look up',
       body: [
-        'The ceiling is covered with small crosses. Each one is a star, stamped onto the rock by Diné people, probably in the 1700s or 1800s.',
-        'About 80 star ceilings are known. This one follows the Many Stars ceiling in Canyon del Muerto.',
+        'The ceiling is covered in small crosses. Each one is a star, stamped onto the rock by Diné people, probably in the 1700s or 1800s.',
+        'About 80 star ceilings are known. This one is based on the Many Stars ceiling in Canyon del Muerto.',
       ],
       poiId: 'painted-stars',
       ceiling: 1,
@@ -735,22 +646,22 @@ const content = {
     },
     {
       id: 'find-the-seam',
-      title: 'Your turn: find the seam',
+      title: 'Find where the colors meet',
       body: [
-        'Part of this ceiling is black with white stars. The rest is pale rock with black stars. Somewhere the two fields meet.',
+        'Part of this ceiling is black with white stars on it. The rest is pale rock with black stars. Find the spot where the two meet.',
       ],
       view: { azimuthDeg: 30, altitudeDeg: 68, fovDeg: 78 },
       ceiling: 1,
       highlight: ['two-fields'],
       waitForPoi: 'two-fields',
-      prompt: 'Click the glowing marker where white stars meet black.',
+      prompt: 'Click the glowing marker between the white and black stars.',
     },
     {
       id: 'no-map',
-      title: 'Stars, but no constellations',
+      title: 'No constellations',
       body: [
-        'Search these crosses for the Big Dipper and you will not find it. Researchers who have studied star ceilings conclude that they show a generic starry sky, not a chart.',
-        'So where do the Diné constellations live? Look past the stone.',
+        'You won’t find the Big Dipper in these crosses. Researchers who have studied star ceilings say they show a general starry sky, not specific constellations.',
+        'The Diné constellations are in the real sky. Next, the rock fades away so you can see it.',
       ],
       poiId: 'not-a-map',
       ceiling: 1,
@@ -758,10 +669,10 @@ const content = {
     },
     {
       id: 'open-sky',
-      title: 'The sky behind the stone',
+      title: 'The real sky',
       body: [
-        'The rock gives way to the sky over the canyon: the first of December, nine in the evening. Every star is where it really stands for this place and hour.',
-        'The marked figures are Diné constellations, each drawn by its brightest stars.',
+        'This is the sky over the canyon at 9 pm on December 1. Every star is where it would actually be at this place and time.',
+        'The labeled figures are Diné constellations, each marked by its brightest stars.',
       ],
       view: { azimuthDeg: 0, altitudeDeg: 31, fovDeg: 80 },
       ceiling: 0,
@@ -769,12 +680,12 @@ const content = {
     },
     {
       id: 'central-fire',
-      title: 'The fire in the sky',
+      title: 'The North Star',
       body: [
-        'Straight above the fire in front of you is the one star that does not move. Diné teachers call it Náhookǫs Bikǫʼ, the Central Fire: the hearth at the center of a home as large as the sky.',
+        'Right above the fire is the one star that doesn’t move. Diné teachers call it Náhookǫs Bikǫʼ, the Central Fire, like the fire in the center of a hogan.',
       ],
       offSeasonBody: [
-        'Straight above the fire in front of you is the one star that does not move: Náhookǫs Bikǫʼ, known to Western astronomy as Polaris. Its height above the horizon equals your latitude, about 36 degrees.',
+        'Right above the fire is the one star that doesn’t move. This is Náhookǫs Bikǫʼ, which Western astronomy calls Polaris. Its height above the horizon equals your latitude, about 36 degrees.',
       ],
       poiId: 'nahookos-biko',
       openPopup: true,
@@ -782,12 +693,12 @@ const content = {
     },
     {
       id: 'revolving',
-      title: 'Two who circle the fire',
+      title: 'Circling the fire',
       body: [
-        'Watch the night pass: it is now half past four in the morning. The Female Revolving One has swung down to the left of the fire and the Male Revolving One has climbed high on the right. They circle it, always on opposite sides, and never leave it.',
+        'The clock has jumped ahead to 4:30 in the morning. The Female Revolving One has swung down to the left of the North Star, and the Male Revolving One has climbed up on the right. They circle it on opposite sides and never leave it.',
       ],
       offSeasonBody: [
-        'Watch the night pass: it is now half past four in the morning. Cassiopeia has swung down to the left of Polaris and the Big Dipper has climbed high on the right. Both circle the pole once a day and never set from this latitude.',
+        'The clock has jumped ahead to 4:30 in the morning. Cassiopeia has swung down to the left of Polaris, and the Big Dipper has climbed up on the right. From this latitude both circle the pole once a day and never set.',
       ],
       view: { azimuthDeg: 12, altitudeDeg: 45, fovDeg: 88 },
       ceiling: 0,
@@ -796,9 +707,9 @@ const content = {
     },
     {
       id: 'find-dilyehe',
-      title: 'Your turn: find the planting stars',
+      title: 'Find Dilyéhé',
       body: [
-        'Back to nine in the evening. High in the east is a tiny, tight knot of stars that sets the Diné planting calendar.',
+        'Back to 9 pm. High in the east there is a tiny, tight group of stars that the Diné planting calendar is based on.',
       ],
       view: { azimuthDeg: 100, altitudeDeg: 50, fovDeg: 72 },
       ceiling: 0,
@@ -809,13 +720,13 @@ const content = {
     },
     {
       id: 'explore',
-      title: 'The sky is yours',
+      title: 'Explore on your own',
       body: [
-        'Most of the stars you see have no name and belong to no figure. One telling explains why: open Maʼii Bizǫʼ, the Coyote Star, to read it.',
-        'Use the journal on the right to visit every constellation, and "Turn the sky" to change the hour and the season. The summer figures are waiting below the horizon. Sources for everything are under "Sources".',
+        'Most of the stars you see don’t have names and aren’t part of any figure. One telling explains why. Open Maʼii Bizǫʼ, the Coyote Star, to read it.',
+        'Use the journal on the right to open any constellation, and use "Turn the sky" to change the time and season. The summer constellations are below the horizon right now. All sources are listed under "Sources".',
       ],
       offSeasonBody: [
-        'Use the journal on the right to visit every constellation, and "Turn the sky" to change the hour and the season. The summer figures are waiting below the horizon. Sources for everything are under "Sources".',
+        'Use the journal on the right to open any constellation, and use "Turn the sky" to change the time and season. The summer constellations are below the horizon right now. All sources are listed under "Sources".',
       ],
       view: { azimuthDeg: 120, altitudeDeg: 40, fovDeg: 78 },
       ceiling: 0,

@@ -12,7 +12,7 @@ export function createAbout(ctx) {
   modal.body.append(
     ...(meta.about || []).map((p) => h('p', { text: p })),
     divider(4),
-    h('h3', { class: 'dialog__subhead', text: 'What this site argues' }),
+    h('h3', { class: 'dialog__subhead', text: 'The claim' }),
     h('div', { class: 'claim claim--dialog' }, (meta.claim || []).map((p) => h('p', { text: p }))),
     divider(6),
     h('h3', { class: 'dialog__subhead', text: 'Acknowledgment' }),

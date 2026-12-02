@@ -31,7 +31,7 @@ export function createIntro(ctx) {
   const claim = h('div', { class: 'claim intro__claim' }, (meta.claim || []).map((p) => h('p', { text: p })));
 
   const seasonBlock = model.inSeason
-    ? h('p', { class: 'ack__season' }, 'The winter stories are being shared now, in their season.')
+    ? h('p', { class: 'ack__season' }, 'It is winter, so the star stories are included.')
     : season?.notice?.length
       ? h('div', { class: 'ack__notice' }, season.notice.map((p) => h('p', { text: p })))
       : null;
@@ -47,7 +47,7 @@ export function createIntro(ctx) {
 
   const begin = tab({ tone: 'red', class: 'intro__begin', disabled: true, onClick: () => enter(true) }, 'Begin the guided walk');
   const explore = tab({ tone: 'light', class: 'intro__explore', disabled: true, onClick: () => enter(false) }, 'Explore on my own');
-  const statusText = h('span', { text: 'Getting the shelter ready' });
+  const statusText = h('span', { text: 'Loading the scene' });
   const statusPct = h('span', { class: 'intro__pct', 'aria-hidden': 'true' });
   const status = h(
     'p',

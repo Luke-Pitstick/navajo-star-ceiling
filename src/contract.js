@@ -51,7 +51,6 @@
  *                                    season notice instead of summary and story.
  * @property {string} [offSeasonSummary]  Plain astronomical description used outside the season.
  * @property {string[]} [story]       Longer text, one string per paragraph.
- * @property {{label:string, value:string}[]} [facts]  Short key/value facts.
  * @property {ImageRef|null} image    "The picture it was based on".
  * @property {string[]} sources       Keys into content.sources.
  * @property {{label:string, url:string}[]} [links]

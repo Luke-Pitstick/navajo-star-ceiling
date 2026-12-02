@@ -53,7 +53,7 @@ export function createSources(ctx) {
     : h('p', { class: 'dialog__empty', text: 'No pictures are credited yet.' });
 
   modal.body.append(
-    h('p', { class: 'dialog__lede', text: 'Every note on this site draws on these works. The numbers match the footnotes in each note.' }),
+    h('p', { class: 'dialog__lede', text: 'These are all the sources used on this site. The numbers match the footnote numbers in each note.' }),
     model.sourceKeys.length ? bibliography : h('p', { class: 'dialog__empty', text: 'No sources are listed yet.' }),
     divider(1),
     h('h3', { class: 'dialog__subhead', text: 'Pictures' }),
@@ -88,10 +88,10 @@ export function createSources(ctx) {
       'section',
       { class: 'elsewhere', 'aria-labelledby': 'sources-elsewhere' },
       divider(3),
-      h('h3', { class: 'dialog__subhead elsewhere__title', id: 'sources-elsewhere', text: 'Photographs to see elsewhere' }),
+      h('h3', { class: 'dialog__subhead elsewhere__title', id: 'sources-elsewhere', text: 'More photos online' }),
       h(
         'p',
-        { class: 'elsewhere__lede', text: 'These photographs are not reproduced on this site. You can see them on the archives’ own pages.' },
+        { class: 'elsewhere__lede', text: 'These photos aren’t shown on this site, but you can see them on the archive websites.' },
       ),
       groups.map((poi) =>
         h(

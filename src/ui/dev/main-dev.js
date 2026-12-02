@@ -58,11 +58,6 @@ if (options.get('long')) {
   poi.englishName = 'Male Revolving One, the figure who circles the fire all night';
   poi.summary += ' '.concat('More placeholder text to fill the note. '.repeat(6));
   poi.story = Array.from({ length: 4 }, (_, i) => `Story paragraph ${i + 1}. ${'Placeholder sentence for length. '.repeat(8)}`);
-  poi.facts = [
-    { label: 'Western name', value: 'Big Dipper' },
-    { label: 'Best seen', value: 'Spring evenings, high in the north' },
-    { label: 'Stars', value: 'Seven' },
-  ];
   content.meta.claim = [
     `${content.meta.claim[0]} ${'A longer claim sentence to see how two full paragraphs sit on the title screen. '.repeat(4)}`,
     'Second paragraph of the claim. '.repeat(6),

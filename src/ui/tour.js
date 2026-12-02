@@ -102,7 +102,7 @@ export function createTour(ctx) {
     if (!store.get().openPoi) xp.call('setFraming', FRAMING_CENTER);
     // Hand over to free exploring with the list of notes open, where there is room for it.
     if (!store.get().narrow && window.innerWidth >= 1200) store.set({ journalOpen: true });
-    announce(finished ? 'Walk finished. The sky is yours to explore.' : 'You left the walk.');
+    announce(finished ? 'Guided walk finished.' : 'You left the walk.');
     requestAnimationFrame(() => document.querySelector('.top-bar [data-action="walk"]')?.focus({ preventScroll: true }));
   }
 
@@ -163,7 +163,7 @@ export function createTour(ctx) {
     skip.hidden = !waiting;
     prompt.lastElementChild.textContent = step.prompt || 'Find it in the scene and click it.';
     found.hidden = !done;
-    found.textContent = done ? 'Found it. Read the note, then carry on.' : '';
+    found.textContent = done ? 'Found it. Read the note, then continue.' : '';
     next.hidden = waiting;
     next.firstElementChild.textContent = done ? 'Continue the walk' : last ? 'Finish and explore' : 'Next';
     el.classList.toggle('is-compact', s.narrow && Boolean(s.openPoi));

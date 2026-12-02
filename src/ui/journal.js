@@ -90,7 +90,7 @@ export function createJournal(ctx) {
     'div',
     { class: 'journal__panel', id: 'ui-journal-panel' },
     h('div', { class: 'journal__head' }, heading, fold),
-    h('p', { class: 'journal__hint', text: 'Everything you can open, by where it is.' }),
+    h('p', { class: 'journal__hint', text: 'Every note, grouped by where it is.' }),
     list,
   );
   const spine = tab(

@@ -2,7 +2,7 @@
 // focused POI on desktop, a bottom sheet on narrow screens.
 
 import { h, tab, nv, assetUrl, prefersReducedMotion, replace } from './dom.js';
-import { cross, icon, rule } from './icons.js';
+import { cross, icon } from './icons.js';
 import { attachPaper } from './paper.js';
 import { createModal } from './modal.js';
 import { seasonalView } from './season.js';
@@ -180,19 +180,6 @@ export function createPopup(ctx) {
           ),
         );
       }
-    }
-
-    if (poi.facts && poi.facts.length) {
-      parts.push(rule(9));
-      parts.push(
-        h(
-          'dl',
-          { class: 'note__facts' },
-          poi.facts.map((f) =>
-            h('div', { class: 'note__fact' }, h('dt', { text: f.label }), h('dd', { text: f.value })),
-          ),
-        ),
-      );
     }
 
     if (view.story.length) {
