@@ -1,0 +1,99 @@
+/* Top bar: title mark on the left, tabs hanging from the top edge on the right. */
+
+.top-bar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px var(--gutter) 0;
+  pointer-events: none;
+}
+
+.top-bar__mark {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  color: var(--clay);
+  font-family: var(--font-hand);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.1;
+  text-shadow: var(--halo);
+  pointer-events: auto;
+}
+
+.top-bar__cross {
+  width: 26px;
+  height: 26px;
+  color: var(--clay);
+  filter: drop-shadow(0 0 3px var(--soot));
+}
+
+.top-bar__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+/* Tabs hang slightly askew, as if pinned along the top edge. */
+.top-bar__tab:nth-child(odd) {
+  rotate: -0.7deg;
+}
+
+.top-bar__tab:nth-child(even) {
+  rotate: 0.6deg;
+}
+
+.top-bar__journal {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .top-bar__journal {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 719px) {
+  .top-bar {
+    padding-top: 10px;
+  }
+
+  .top-bar__mark {
+    font-size: var(--step-0);
+    gap: 0.4rem;
+  }
+
+  .top-bar__cross {
+    width: 22px;
+    height: 22px;
+  }
+
+  .top-bar__tabs {
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+
+  .top-bar__tab {
+    min-width: 44px;
+    padding: 0.5rem 0.6rem;
+  }
+
+  .top-bar__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}

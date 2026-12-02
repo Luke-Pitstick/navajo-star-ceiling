@@ -1,0 +1,246 @@
+/*
+ * Journal: index tabs tucked against the right edge of the screen, grouped by where things are.
+ * A drawer on narrow screens.
+ */
+
+.journal {
+  position: absolute;
+  top: calc(var(--top-h) + 8px);
+  right: 0;
+  bottom: calc(var(--sky-h) + var(--dock-pad) + 14px);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  width: 0;
+  pointer-events: none;
+}
+
+/* Collapsed: a single vertical tab on the edge. */
+.journal__spine {
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-right: -10px;
+  padding: 1rem 1.2rem 1rem 0.7rem;
+  writing-mode: vertical-rl;
+  pointer-events: auto;
+  rotate: 180deg;
+}
+
+.journal__spine .icon {
+  rotate: 90deg;
+}
+
+.journal__spine:hover {
+  transform: translateX(-3px);
+}
+
+.journal.is-open .journal__spine {
+  display: none;
+}
+
+.journal__panel {
+  display: none;
+  flex-direction: column;
+  align-items: stretch;
+  width: 268px;
+  max-height: 100%;
+  padding: 4px 0 8px 14px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  pointer-events: auto;
+}
+
+/* When the list runs past the bottom, let it fade out so it reads as "more below". */
+.journal__panel.is-scrollable {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent);
+}
+
+.journal__panel.is-scrollable.is-at-end {
+  mask-image: none;
+}
+
+.journal.is-open .journal__panel {
+  display: flex;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.journal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-right: 10px;
+}
+
+.journal__title {
+  color: var(--clay);
+  font-family: var(--font-hand);
+  font-size: var(--step-1);
+  font-weight: 650;
+  text-shadow: var(--halo);
+}
+
+.journal__fold {
+  min-width: 44px;
+  padding: 0.4rem 0.55rem;
+}
+
+.journal__hint {
+  margin: 0.15rem 12px 0.4rem 0;
+  color: var(--clay-muted);
+  font-size: var(--step--2);
+  font-style: italic;
+  text-shadow: var(--halo);
+}
+
+/* Shared grouped list (journal and the no-WebGL fallback) */
+.poi-list__heading {
+  margin: 0.9rem 14px 0.35rem 0;
+  color: var(--clay-muted);
+  font-family: var(--font-hand);
+  font-size: var(--step--1);
+  font-weight: 600;
+  text-shadow: var(--halo);
+}
+
+.poi-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+  list-style: none;
+}
+
+.poi-entry {
+  --tab-img: var(--tab-paper);
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: center;
+  width: calc(100% + 14px);
+  min-height: 44px;
+  margin: 0 -14px 0 0;
+  padding: 0.45rem 1.6rem 0.5rem 0.75rem;
+  border: 0 solid transparent;
+  border-image-source: var(--tab-img);
+  border-image-slice: 14 fill;
+  border-image-width: 14px;
+  background: none;
+  color: var(--charcoal);
+  text-align: left;
+  cursor: pointer;
+  transform: translateX(var(--jx, 0)) rotate(var(--jr, 0deg));
+  transition: transform 140ms ease-out;
+}
+
+.poi-entry:hover {
+  --tab-img: var(--tab-warm);
+  transform: translateX(calc(var(--jx, 0px) - 6px)) rotate(var(--jr, 0deg));
+}
+
+.poi-entry[aria-current='true'] {
+  --tab-img: var(--tab-red);
+  color: var(--clay);
+  transform: translateX(calc(var(--jx, 0px) - 10px)) rotate(var(--jr, 0deg));
+}
+
+.poi-entry__cross {
+  width: 18px;
+  height: 18px;
+  color: var(--iron);
+}
+
+.poi-entry[aria-current='true'] .poi-entry__cross {
+  color: var(--ember);
+}
+
+.poi-entry__names {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.poi-entry__navajo {
+  font-family: var(--font-hand);
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.poi-entry__english {
+  color: var(--ink-muted);
+  font-size: var(--step--2);
+  font-style: italic;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.poi-entry[aria-current='true'] .poi-entry__english {
+  color: var(--clay);
+}
+
+.journal__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: var(--scrim);
+  pointer-events: auto;
+}
+
+/* Narrow screens: a drawer from the right, opened from the top bar. */
+@media (max-width: 899px) {
+  .journal {
+    top: 0;
+    bottom: 0;
+    z-index: 7;
+  }
+
+  .journal__spine {
+    display: none;
+  }
+
+  .journal__panel,
+  .journal.is-open .journal__panel {
+    display: flex;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(330px, 88vw);
+    max-height: none;
+    padding: 14px 0 20px 16px;
+    background: var(--charcoal);
+    box-shadow: -6px 0 0 var(--soot);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition:
+      transform 260ms ease-out,
+      visibility 0s linear 260ms;
+  }
+
+  .journal.is-open .journal__panel {
+    transform: none;
+    visibility: visible;
+    transition: transform 260ms ease-out;
+  }
+
+  .journal__panel .poi-entry {
+    width: auto;
+    margin-right: 14px;
+    padding-right: 0.9rem;
+  }
+
+  .journal__fold .journal__fold-icon--fold {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .journal__fold .journal__fold-icon--close {
+    display: none;
+  }
+}

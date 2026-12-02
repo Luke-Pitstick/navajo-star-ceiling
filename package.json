@@ -1,0 +1,29 @@
+{
+  "name": "navajo-star-ceiling",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "An interactive 3D Navajo (Dine) star ceiling - ASTR 2000 semester project",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/playpen-sans": "^5.3.0",
+    "@fontsource-variable/shantell-sans": "^5.3.0",
+    "@fontsource/andika": "^5.3.0",
+    "@fontsource/caveat-brush": "^5.3.0",
+    "@fontsource/gentium-book-plus": "^5.3.0",
+    "@fontsource/kalam": "^5.3.0",
+    "@fontsource/patrick-hand": "^5.3.0",
+    "@fontsource/playpen-sans": "^5.3.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "astronomy-engine": "^2.1.19",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

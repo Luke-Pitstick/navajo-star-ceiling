@@ -1,0 +1,44 @@
+/* One-time "how to look around" hint, written in clay straight onto the night. */
+
+.hint {
+  position: absolute;
+  top: calc(var(--top-h) + 10px);
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  max-width: calc(100vw - 32px);
+  translate: -50% 0;
+  color: var(--clay);
+  font-size: var(--step-0);
+  font-style: italic;
+  text-align: center;
+  text-shadow: var(--halo);
+  pointer-events: none;
+  animation: hint-in 600ms ease-out 400ms both;
+  transition: opacity 400ms ease;
+}
+
+.hint.is-leaving {
+  opacity: 0;
+}
+
+.hint__cross {
+  width: 16px;
+  height: 16px;
+  color: var(--ember);
+  filter: drop-shadow(0 0 3px var(--soot));
+}
+
+@keyframes hint-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 899px) {
+  .hint {
+    font-size: var(--step--1);
+  }
+}

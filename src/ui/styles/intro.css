@@ -1,0 +1,353 @@
+/* Title screen over the dimmed scene. */
+
+.intro {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  overflow-y: auto;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 100%, rgb(13 11 9 / 0.3), rgb(13 11 9 / 0.86) 72%);
+  pointer-events: auto;
+  transition: opacity 600ms ease;
+}
+
+.intro.is-fonts-pending {
+  opacity: 0;
+  transition: none;
+}
+
+.intro.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 3.2vh, 34px);
+  min-height: 100%;
+  padding: clamp(28px, 6vh, 64px) 18px clamp(28px, 5vh, 56px);
+}
+
+.intro__masthead {
+  max-width: 900px;
+  color: var(--clay);
+  text-align: center;
+}
+
+.intro__stars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 0.6rem;
+}
+
+.intro__star {
+  filter: drop-shadow(0 0 4px var(--soot));
+}
+
+.intro__star--clay {
+  width: 20px;
+  height: 20px;
+  color: var(--clay);
+}
+
+.intro__star--iron {
+  width: 30px;
+  height: 30px;
+  color: var(--iron);
+  transform: translateY(-6px) rotate(6deg);
+}
+
+.intro__stars .intro__star:last-child {
+  transform: rotate(-9deg);
+}
+
+.intro__title {
+  font-family: var(--font-hand);
+  font-size: clamp(2.3rem, 5.4vw, 4.25rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-shadow: var(--halo);
+  text-wrap: balance;
+}
+
+.intro__subtitle {
+  margin-top: 0.5rem;
+  color: var(--clay-muted);
+  font-size: clamp(1.1rem, 1.7vw, 1.4rem);
+  font-style: italic;
+  line-height: 1.35;
+  text-shadow: var(--halo);
+  text-wrap: balance;
+}
+
+.intro__leaf {
+  width: min(100%, 1000px);
+  padding: clamp(22px, 3.2vw, 42px) clamp(20px, 3.4vw, 46px) clamp(20px, 2.6vw, 32px);
+  color: var(--charcoal);
+  rotate: -0.35deg;
+}
+
+.intro__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(22px, 3.4vw, 48px);
+}
+
+/* The claim is the point of the project: set large and readable. */
+.claim p {
+  max-width: 36em;
+  font-size: var(--step-1);
+  line-height: 1.55;
+}
+
+.claim p + p {
+  margin-top: 0.75em;
+}
+
+/* The acknowledgment: distinct but quiet, set off by a pencilled rule. */
+.ack {
+  position: relative;
+  padding-left: clamp(18px, 2.2vw, 28px);
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+  line-height: 1.55;
+}
+
+.ack > .ink-rule--v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  color: var(--ink-muted);
+}
+
+.ack > .ink-rule:not(.ink-rule--v) {
+  display: none;
+}
+
+.ack p + p {
+  margin-top: 0.6em;
+}
+
+.ack__title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.45rem;
+  color: var(--charcoal);
+  font-family: var(--font-hand);
+  font-size: var(--step--1);
+  font-weight: 650;
+}
+
+.ack__cross {
+  width: 14px;
+  height: 14px;
+  color: var(--iron);
+}
+
+.ack__more {
+  margin-top: 0.35rem;
+}
+
+.ack__more > summary {
+  min-height: 40px;
+  color: var(--charcoal);
+  font-size: var(--step--1);
+}
+
+.ack__more-body {
+  padding-bottom: 0.2rem;
+}
+
+.ack__season {
+  margin-top: 0.8rem;
+  font-style: italic;
+}
+
+.ack__notice {
+  margin-top: 0.9rem;
+  padding: 0.8rem 0.95rem;
+  border: 0 solid transparent;
+  border-image-source: var(--tab-light);
+  border-image-slice: 14 fill;
+  border-image-width: 14px;
+  color: var(--charcoal);
+}
+
+.intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+  margin-top: clamp(18px, 2.6vw, 28px);
+}
+
+.intro__begin {
+  padding: 0.65rem 1.4rem 0.7rem;
+  font-size: var(--step-0);
+}
+
+.intro__explore {
+  padding: 0.65rem 1.2rem 0.7rem;
+  font-size: var(--step-0);
+}
+
+.intro__status {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-left: auto;
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+  font-style: italic;
+}
+
+.intro__spinner {
+  width: 22px;
+  height: 22px;
+  color: var(--iron);
+  animation: turn 5s linear infinite;
+}
+
+.intro__status.is-ready .intro__spinner {
+  animation: none;
+}
+
+.intro__pct {
+  font-variant-numeric: tabular-nums;
+}
+
+/* No WebGL: the same page becomes a readable index of every note. */
+.intro.is-failed {
+  z-index: 4;
+  /* Scroll beneath the top bar, never behind it. */
+  top: var(--top-h);
+}
+
+.intro.is-failed .intro__inner {
+  justify-content: flex-start;
+  padding-top: 24px;
+}
+
+.intro__failure {
+  margin-bottom: 1.6rem;
+}
+
+.intro__failure .ink-rule {
+  margin-top: 1.4rem;
+}
+
+.intro__failure-title,
+.intro__fallback-title {
+  font-family: var(--font-hand);
+  font-size: var(--step-3);
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+.intro__failure p {
+  max-width: 40em;
+  margin-top: 0.6rem;
+  font-size: var(--step-0);
+}
+
+.intro__fallback {
+  margin-top: 1.8rem;
+}
+
+.intro__fallback .poi-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0 20px;
+  align-items: start;
+}
+
+.intro__fallback .poi-list__heading {
+  grid-column: 1 / -1;
+  color: var(--charcoal);
+  text-shadow: none;
+}
+
+.intro__fallback .poi-list__items {
+  display: contents;
+}
+
+.intro__fallback .poi-entry {
+  --tab-img: var(--tab-light);
+  width: 100%;
+  margin: 0 0 6px;
+  padding-right: 0.9rem;
+}
+
+.intro__fallback .poi-entry:hover {
+  --tab-img: var(--tab-warm);
+}
+
+@media (max-width: 759px) {
+  .intro__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ack {
+    padding: 0;
+  }
+
+  .ack > .ink-rule--v {
+    display: none;
+  }
+
+  .ack > .ink-rule:not(.ink-rule--v) {
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .intro__leaf {
+    rotate: none;
+  }
+
+  /* On a phone the claim runs past the fold; keep the way in within reach while reading. */
+  .intro:not(.is-failed) .intro__actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin-inline: -12px;
+    padding: 22px 12px max(14px, env(safe-area-inset-bottom));
+    background: linear-gradient(to bottom, rgb(201 180 138 / 0), var(--paper) 20px);
+  }
+
+  .intro__begin,
+  .intro__explore {
+    flex: 1 1 auto;
+    padding-inline: 0.8rem;
+    font-size: var(--step--1);
+  }
+
+  .intro__status {
+    order: -1;
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+
+  /* Once ready, the buttons say it; the status stays for screen readers only. */
+  .intro__status.is-ready {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .claim p {
+    font-size: var(--step-0);
+  }
+}

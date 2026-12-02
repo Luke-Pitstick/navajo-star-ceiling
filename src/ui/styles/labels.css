@@ -1,0 +1,152 @@
+/*
+ * POI labels. The scene creates <button class="poi-label ..."> in #labels and positions each
+ * with a CSS transform whose origin is the POI's screen point; everything visual lives here.
+ * The `translate` property (independent of the scene's `transform`) centres the cross marker on
+ * that point.
+ */
+
+.poi-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -12px -12px;
+  display: grid;
+  grid-template-columns: 24px auto;
+  column-gap: 5px;
+  align-items: center;
+  margin: 0;
+  padding: 0 4px 0 0;
+  border: 0;
+  background: none;
+  color: var(--clay);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 250ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A larger, invisible hit area (at least 40px tall) around the marker and names. */
+.poi-label::after {
+  content: '';
+  position: absolute;
+  inset: -9px -6px -9px -8px;
+}
+
+.poi-label::before {
+  content: '';
+  grid-row: 1;
+  grid-column: 1;
+  width: 24px;
+  height: 24px;
+  background: var(--cross-0-clay) center / contain no-repeat;
+  transition: transform 200ms ease;
+}
+
+.poi-label:nth-child(3n + 2)::before {
+  background-image: var(--cross-1-clay);
+}
+
+.poi-label:nth-child(3n + 3)::before {
+  background-image: var(--cross-2-clay);
+}
+
+.poi-label__navajo,
+.poi-label__english {
+  grid-column: 2;
+  text-shadow: var(--halo);
+}
+
+.poi-label__navajo {
+  grid-row: 1;
+  font-family: var(--font-hand);
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.poi-label__english {
+  grid-row: 2;
+  font-family: var(--font-body);
+  font-size: var(--step--2);
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--clay-muted);
+  /* Long glosses ("Translated several ways, among them ...") wrap into a short block. */
+  max-width: 14em;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+/* No Navajo name: the English title takes the name's place and treatment. */
+.poi-label__navajo:empty {
+  display: none;
+}
+
+.poi-label__navajo:empty + .poi-label__english {
+  grid-row: 1;
+  font-family: var(--font-hand);
+  font-size: var(--step--1);
+  font-style: normal;
+  font-weight: 600;
+  color: var(--clay);
+}
+
+/* Hover and focus in the scene: lit by the fire. */
+.poi-label:hover,
+.poi-label.is-hover,
+.poi-label.is-active {
+  color: var(--ember);
+}
+
+.poi-label:hover .poi-label__english,
+.poi-label.is-hover .poi-label__english,
+.poi-label.is-active .poi-label__english {
+  color: var(--clay);
+}
+
+.poi-label:hover .poi-label__navajo:empty + .poi-label__english,
+.poi-label.is-hover .poi-label__navajo:empty + .poi-label__english,
+.poi-label.is-active .poi-label__navajo:empty + .poi-label__english {
+  color: var(--ember);
+}
+
+.poi-label:hover::before,
+.poi-label.is-hover::before,
+.poi-label.is-active::before,
+.poi-label.is-highlighted::before {
+  background-image: var(--cross-0-ember);
+}
+
+.poi-label:nth-child(3n + 2):is(:hover, .is-hover, .is-active, .is-highlighted)::before {
+  background-image: var(--cross-1-ember);
+}
+
+.poi-label:nth-child(3n + 3):is(:hover, .is-hover, .is-active, .is-highlighted)::before {
+  background-image: var(--cross-2-ember);
+}
+
+.poi-label.is-highlighted::before {
+  animation: glow 2.4s ease-in-out infinite;
+}
+
+.poi-label.is-active::before {
+  transform: scale(1.15);
+}
+
+.poi-label.is-dimmed {
+  opacity: 0.42;
+}
+
+.poi-label.is-hidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none !important;
+}
+
+.poi-label:focus-visible {
+  outline: 3px solid var(--ember);
+  outline-offset: 4px;
+  border-radius: 2px;
+  box-shadow: none;
+}

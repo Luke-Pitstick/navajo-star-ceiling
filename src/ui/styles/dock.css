@@ -1,0 +1,438 @@
+/* Bottom dock: the guided-walk card (left, under the field note) and the sky controls (right).
+   The middle stays clear so the fire and the focused part of the scene are never covered. */
+
+.dock {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: minmax(0, var(--tour-w)) minmax(0, 1fr) max-content;
+  align-items: end;
+  gap: 16px;
+  padding: 0 var(--gutter) max(var(--dock-pad), env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+/* Guided walk -------------------------------------------------------------------------- */
+
+.tour {
+  grid-column: 1;
+  pointer-events: auto;
+}
+
+.tour__sheet {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem 1.4rem 0.85rem;
+  color: var(--charcoal);
+  rotate: 0.35deg;
+}
+
+.tour__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.75rem;
+}
+
+.tour__pips {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  list-style: none;
+}
+
+.tour__pip {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  color: var(--charcoal);
+  opacity: 0.32;
+}
+
+.tour__pip-cross {
+  width: 15px;
+  height: 15px;
+}
+
+.tour__pip.is-done {
+  color: var(--iron);
+  opacity: 1;
+}
+
+.tour__pip.is-current {
+  color: var(--ember);
+  opacity: 1;
+}
+
+.tour__pip.is-current .tour__pip-cross {
+  width: 19px;
+  height: 19px;
+  filter: drop-shadow(0 0 1.5px var(--charcoal));
+}
+
+.tour__count {
+  white-space: nowrap;
+  color: var(--ink-muted);
+  font-size: var(--step--2);
+  font-style: italic;
+}
+
+.tour__leave {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: var(--step--2);
+}
+
+.tour__title {
+  margin-top: 0.15rem;
+  font-family: var(--font-hand);
+  font-size: var(--step-2);
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+.tour__body {
+  max-height: min(30vh, 13rem);
+  margin-top: 0.4rem;
+  overflow-y: auto;
+  font-size: var(--step-0);
+  line-height: 1.55;
+}
+
+.tour__body p {
+  max-width: 62ch;
+}
+
+.tour__body p + p {
+  margin-top: 0.55rem;
+}
+
+.tour__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0.75rem;
+}
+
+.tour__forward {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 14px;
+  margin-left: auto;
+}
+
+.tour__next {
+  min-width: 7.5rem;
+  font-size: var(--step-0);
+}
+
+.tour__prompt {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-hand);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.tour__prompt-cross {
+  width: 22px;
+  height: 22px;
+  color: var(--ember);
+  filter: drop-shadow(0 0 1.5px var(--charcoal));
+  animation: glow 1.8s ease-in-out infinite;
+}
+
+.tour__found {
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+  font-style: italic;
+}
+
+.tour__skip {
+  font-size: var(--step--2);
+  color: var(--ink-muted);
+}
+
+/* Sky controls ------------------------------------------------------------------------- */
+
+.sky {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.sky__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px 5px 10px;
+  color: var(--charcoal);
+  rotate: -0.6deg;
+}
+
+.sky__clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 2px 8px 2px 4px;
+  border: 0;
+  background: none;
+  color: var(--charcoal);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sky__time {
+  font-family: var(--font-hand);
+  font-size: var(--step-1);
+  font-weight: 650;
+  line-height: 1.05;
+}
+
+.sky__date-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.4rem;
+  color: var(--ink-muted);
+  font-size: var(--step--2);
+  line-height: 1.3;
+}
+
+.sky__zone {
+  font-style: italic;
+}
+
+.sky__clock:hover .sky__time,
+.sky.is-open .sky__time {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.sky__ceiling {
+  min-width: 11.5rem;
+}
+
+.sky__panel {
+  display: flex;
+  flex-direction: column;
+  width: 312px;
+  padding: 0.95rem 1.15rem 1rem;
+  color: var(--charcoal);
+  rotate: 0.45deg;
+}
+
+.sky__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sky__title {
+  font-family: var(--font-hand);
+  font-size: var(--step-0);
+  font-weight: 650;
+}
+
+.sky__close {
+  min-width: 44px;
+  padding: 0.35rem 0.5rem;
+}
+
+.sky__close .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.sky__label {
+  margin-top: 0.4rem;
+  font-family: var(--font-hand);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+/* The slider: a pencilled track and a painted-cross thumb. */
+.sky__slider {
+  width: 100%;
+  height: 40px;
+  margin: 0.1rem 0 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.sky__slider::-webkit-slider-runnable-track {
+  height: 6px;
+  background: var(--ink-track) center / 100% 100% no-repeat;
+}
+
+.sky__slider::-moz-range-track {
+  height: 6px;
+  background: var(--ink-track) center / 100% 100% no-repeat;
+}
+
+.sky__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 30px;
+  height: 30px;
+  margin-top: -12px;
+  border: 0;
+  background: var(--cross-1-iron) center / contain no-repeat;
+}
+
+.sky__slider::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: var(--cross-1-iron) center / contain no-repeat;
+}
+
+.sky__slider:hover::-webkit-slider-thumb {
+  background-image: var(--cross-1-ember);
+}
+
+.sky__slider:focus-visible {
+  outline-offset: 0;
+}
+
+.sky__ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -0.2rem;
+  color: var(--ink-muted);
+  font-size: var(--step--2);
+}
+
+.sky__seasons {
+  margin: 0.8rem 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.sky__seasons legend {
+  padding: 0;
+  font-family: var(--font-hand);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.sky__season-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 0.35rem;
+}
+
+.sky__season {
+  padding-inline: 0.3rem;
+  font-size: var(--step--2);
+}
+
+.sky__lapse {
+  align-self: flex-start;
+  margin-top: 0.7rem;
+}
+
+.sky__note {
+  margin-top: 0.75rem;
+  color: var(--ink-muted);
+  font-size: var(--step--2);
+  font-style: italic;
+  line-height: 1.45;
+}
+
+/* Narrow screens ----------------------------------------------------------------------- */
+
+@media (max-width: 899px) {
+  .dock {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 0 0 env(safe-area-inset-bottom);
+  }
+
+  .sky {
+    order: -1;
+    align-items: stretch;
+    align-self: stretch;
+    padding: 0 10px;
+  }
+
+  .sky__bar {
+    align-self: flex-end;
+  }
+
+  .sky__panel-wrap {
+    align-self: stretch;
+  }
+
+  .sky__panel {
+    width: auto;
+    rotate: none;
+  }
+
+  .tour__sheet {
+    padding: 0.85rem 1rem 0.8rem;
+    rotate: none;
+  }
+
+  .tour__body {
+    max-height: 24vh;
+  }
+
+  .tour__pips {
+    gap: 2px;
+  }
+
+  .tour__pip {
+    width: 15px;
+  }
+
+  .tour__pip-cross {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* While a note is open on a phone the walk shrinks to its controls. */
+  .tour.is-compact .tour__body,
+  .tour.is-compact .tour__pips {
+    display: none;
+  }
+
+  .tour.is-compact .tour__title {
+    font-size: var(--step-0);
+  }
+
+  .tour.is-compact .tour__actions {
+    margin-top: 0.4rem;
+  }
+
+  /* With a note open on a phone the sky controls step aside. */
+  .ui-layer:has(.note:not([hidden])) .sky {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) and (min-width: 600px) {
+  .dock {
+    padding: 0 10px 10px;
+  }
+}

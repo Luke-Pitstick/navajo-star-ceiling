@@ -1,0 +1,396 @@
+/* Field note (POI popup): a hand-cut paper panel left of the focused POI; a bottom sheet on narrow screens. */
+
+.note {
+  position: absolute;
+  top: calc(var(--top-h) + 6px);
+  bottom: calc(var(--tour-h) + var(--dock-pad) + 18px);
+  left: calc(var(--gutter) + 4px);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  width: var(--note-w);
+  pointer-events: none;
+}
+
+.note__sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 100%;
+  color: var(--charcoal);
+  rotate: -0.5deg;
+  pointer-events: auto;
+  transition: opacity 160ms ease;
+}
+
+.note.is-swapping .note__sheet .note__content {
+  opacity: 0;
+}
+
+.note__content {
+  transition: opacity 160ms ease;
+}
+
+.note__close {
+  position: absolute;
+  top: -16px;
+  right: 18px;
+  z-index: 2;
+  padding: 0.4rem 0.8rem 0.45rem 0.6rem;
+  rotate: 1.2deg;
+}
+
+.note__close .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.note__scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.75rem 1.6rem 1.5rem 1.6rem;
+}
+
+/* The picture, mounted on a lighter slip. */
+.note__figure {
+  margin: 0 0 1.1rem;
+}
+
+.note__picture {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 7px;
+  border: 0 solid transparent;
+  border-image-source: var(--tab-light);
+  border-image-slice: 14 fill;
+  border-image-width: 14px;
+  background: none;
+  cursor: zoom-in;
+  rotate: 0.8deg;
+}
+
+.note__picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 230px;
+  object-fit: cover;
+  background: var(--charcoal);
+}
+
+.note__enlarge {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgb(13 11 9 / 0.72);
+  color: var(--clay);
+}
+
+.note__enlarge .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.note__picture:hover .note__enlarge {
+  color: var(--ember);
+}
+
+.note__figure figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-top: 0.55rem;
+  font-size: var(--step--2);
+  line-height: 1.4;
+}
+
+.note__caption {
+  color: var(--charcoal);
+}
+
+.credit {
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+/* Names */
+.note__title {
+  font-family: var(--font-hand);
+  font-size: clamp(1.55rem, 2.1vw, 1.95rem);
+  font-weight: 650;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.note__english {
+  margin-top: 0.3rem;
+  font-size: var(--step-1);
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.note__western {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+}
+
+.note__western::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--cross-1-iron) center / contain no-repeat;
+}
+
+.note__horizon {
+  margin-top: 0.8rem;
+  padding: 0.45rem 0.7rem;
+  border-left: 3px solid var(--iron);
+  background: rgb(214 196 155 / 0.7);
+  font-size: var(--step--1);
+  font-style: italic;
+}
+
+.note__summary {
+  margin-top: 1rem;
+  font-size: var(--step-0);
+  line-height: 1.58;
+}
+
+/* Out of the storytelling season: a respectful note, not a warning. */
+.note__season {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 0.7rem;
+  margin-top: 1.1rem;
+  padding: 0.95rem 1.05rem 1rem 0.9rem;
+  border: 0 solid transparent;
+  border-image-source: var(--tab-light);
+  border-image-slice: 14 fill;
+  border-image-width: 14px;
+  font-size: var(--step--1);
+  line-height: 1.55;
+}
+
+.note__season-cross {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.2rem;
+  color: var(--iron);
+}
+
+.note__season p + p {
+  margin-top: 0.5rem;
+}
+
+/* Facts */
+.note__facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+  margin-top: 0.6rem;
+}
+
+.note__content > .ink-rule {
+  margin-top: 1.1rem;
+}
+
+.note__fact {
+  display: contents;
+}
+
+.note__facts dt {
+  color: var(--ink-muted);
+  font-family: var(--font-hand);
+  font-size: var(--step--2);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.note__facts dd {
+  font-size: var(--step--1);
+  line-height: 1.45;
+}
+
+/* Story disclosure: the painted cross turns into an X when open. */
+.note__story {
+  margin-top: 1.1rem;
+}
+
+.note__story-body {
+  padding: 0.2rem 0 0.2rem;
+  font-size: var(--step-0);
+  line-height: 1.6;
+}
+
+.note__story-body p + p {
+  margin-top: 0.7rem;
+}
+
+.note__subhead {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 1.4rem 0 0.55rem;
+  font-family: var(--font-hand);
+  font-size: var(--step--1);
+  font-weight: 650;
+}
+
+.note__subhead::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: var(--cross-0-charcoal) center / contain no-repeat;
+}
+
+.note__related-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.note__related-tab {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: 0.4rem 0.8rem 0.45rem;
+  text-align: left;
+}
+
+.note__related-navajo {
+  font-size: var(--step--1);
+}
+
+.note__related-english {
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: var(--step--2);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.note__related-tab:hover .note__related-english {
+  color: var(--charcoal);
+}
+
+/* Sources disclosure: closed by default so the note stays short. */
+.note__sources {
+  margin-top: 1.1rem;
+}
+
+.note__sources .footnotes {
+  padding-top: 0.5rem;
+}
+
+/* Numbered footnotes (numbers match the Sources dialog) */
+.footnotes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0;
+  list-style: none;
+}
+
+.footnote,
+.bibliography__item {
+  display: grid;
+  grid-template-columns: 1.7rem minmax(0, 1fr);
+  gap: 0.35rem;
+  font-size: var(--step--2);
+  line-height: 1.5;
+}
+
+.footnote__num {
+  color: var(--iron-ink);
+  font-family: var(--font-hand);
+  font-weight: 650;
+  text-align: right;
+  padding-right: 0.35rem;
+}
+
+.footnote a {
+  overflow-wrap: anywhere;
+}
+
+.note__all-sources {
+  margin-top: 0.3rem;
+}
+
+/* Narrow screens: a bottom sheet. */
+@media (max-width: 899px) {
+  .note {
+    top: auto;
+    right: 0;
+    bottom: var(--dock-h);
+    left: 0;
+    align-items: flex-end;
+    width: auto;
+    /* At most 62% of the screen, and never over the top third, where the focused POI sits. */
+    height: min(62vh, calc(68vh - var(--dock-h)));
+    height: min(62dvh, calc(68dvh - var(--dock-h)));
+  }
+
+  .note__sheet {
+    rotate: none;
+    margin: 0 6px;
+  }
+
+  .note__close {
+    top: -14px;
+    right: 12px;
+  }
+
+  .note__scroll {
+    padding: 1.6rem 1.15rem 1.2rem;
+  }
+
+  .note__picture img {
+    max-height: 180px;
+  }
+}
+
+/* Outbound "see for yourself" links */
+.ext-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0;
+  list-style: none;
+}
+
+.note__links {
+  margin-top: 0.8rem;
+}
+
+.ext-link {
+  display: inline;
+  font-size: var(--step--1);
+  line-height: 1.45;
+}
+
+.ext-link__mark {
+  width: 15px;
+  height: 15px;
+  margin-left: 0.3em;
+  vertical-align: -0.15em;
+  color: var(--iron-ink);
+}
+
+.ext-link:hover .ext-link__mark {
+  color: var(--charcoal);
+}

@@ -1,0 +1,77 @@
+/*
+ * Design tokens. The palette comes from the subject: the pigments of the painted stars, the
+ * smoke-darkened sandstone and the fire. Ember is the only glowing colour and stays rare.
+ */
+:root {
+  /* Pigments and materials */
+  --soot: #0d0b09; /* page ink, deepest dark */
+  --charcoal: #1c1612; /* panel ink and lines */
+  --paper: #c9b48a; /* smoked paper */
+  --paper-edge: #a48c62; /* the darker, smoke-burnt edge of the paper */
+  --paper-light: #d6c49b; /* inner slips and tabs on a paper panel */
+  --clay: #efe6d4; /* white clay: highlights, text on dark */
+  --iron: #9c3b22; /* iron-oxide red: the red painted stars; emphasis, pressed states */
+  --ember: #e8862e; /* the only lit colour: focus, hover, the current step */
+
+  /* Derived for legibility (each checked at 4.5:1 or better for text) */
+  --iron-ink: #7a2914; /* iron red deep enough for small text on smoked paper (4.8:1) */
+  --ink-muted: #4a3a2a; /* secondary text on paper (5.4:1) */
+  --clay-muted: #cbbfa8; /* secondary text on the dark scene */
+  --scrim: rgb(13 11 9 / 0.72);
+
+  /* Dark ink halo that keeps clay text legible over firelit rock and over the sky */
+  --halo: 0 0 2px var(--soot), 0 0 5px rgb(13 11 9 / 0.95), 0 1px 12px rgb(13 11 9 / 0.85);
+
+  /* Type */
+  --font-body: 'Gentium Book Plus', 'Gentium Fallback', Georgia, 'Times New Roman', serif;
+  --font-hand: 'Playpen Sans', 'Playpen Fallback', 'Trebuchet MS', system-ui, sans-serif;
+
+  /* Scale: 1.2 minor third on a 16px root */
+  --step--2: 0.8125rem;
+  --step--1: 0.9375rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5rem;
+  --step-3: 1.8rem;
+  --step-4: 2.2rem;
+
+  /* Layout */
+  --top-h: 72px;
+  --gutter: clamp(12px, 1.6vw, 22px);
+  --dock-h: 0px;
+  --tour-h: 0px;
+  --sky-h: 0px;
+  --dock-pad: 14px;
+  --note-w: clamp(320px, 34vw, 440px);
+  --tour-w: clamp(360px, 37vw, 520px);
+}
+
+@media (max-width: 719px) {
+  :root {
+    --top-h: 64px;
+  }
+}
+
+/*
+ * Metric-matched fallbacks so text does not jump when the web fonts arrive.
+ * size-adjust: the ratio of advance widths over a sample of the site's own copy, measured in
+ * Chrome (Gentium / Georgia 0.941; Playpen 600 / Trebuchet MS 600 1.065). The ascent and descent
+ * overrides are the real faces' hhea metrics (Gentium 2250/750 of 2048; Playpen 1170/340 of
+ * 1000) divided by size-adjust, so line boxes match before and after the swap.
+ */
+@font-face {
+  font-family: 'Gentium Fallback';
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 94.1%;
+  ascent-override: 116.8%;
+  descent-override: 38.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Playpen Fallback';
+  src: local('Trebuchet MS'), local('Arial');
+  size-adjust: 106.5%;
+  ascent-override: 109.9%;
+  descent-override: 31.9%;
+  line-gap-override: 0%;
+}

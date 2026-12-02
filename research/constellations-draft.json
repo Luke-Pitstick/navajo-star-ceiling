@@ -1,0 +1,1652 @@
+{
+  "meta": {
+    "title": "Navajo (Diné) constellations - draft data for ASTR 2000 star ceiling project",
+    "generated": "2026-12-01",
+    "notes": [
+      "Navajo spellings follow Maryboy, Begay and Teren (2017) where possible. That PDF uses a legacy Navajo font, so its digit codes were converted to diacritics by hand; check spellings against the printed book Sharing the Skies before publishing.",
+      "lines = line segments from github.com/Stellarium/stellarium-skycultures navajo/index.json, converted from polylines to [hipA, hipB] pairs with duplicates removed. linesAlt = the same figure from the main Stellarium repository, which differs slightly. stars = unique HIP numbers used in lines.",
+      "The Stellarium Navajo data is licensed GNU GPL v2.0 and is based on Don Childrey's book Star Trails - Navajo. Reusing lines or linesAlt means complying with the GPL. simpleLines (where given) are plain Western asterism lines that avoid that dependency.",
+      "Winter protocol: Navajo star stories are traditionally told only in winter, roughly late September or October until the first thunder of spring (see research/02-constellations.md, section 3).",
+      "Every story and summary is a paraphrase. Source keys in parentheses refer to the sources map."
+    ]
+  },
+  "sources": {
+    "MBT2017": "Maryboy, Nancy C., David H. Begay, and Ashley C. Teren. 2017. Navajo Skies: An Introductory Guide to the Navajo Skies Planetarium Show (Seeing the Skies through Navajo Eyes). Indigenous Education Institute. https://www.eplanetarium.com/shows/other/iei/navajo_skies/pdf/Navajo_Skies_Guide_2017.pdf [read directly]",
+    "IEI2021": "Maryboy, Nancy C., David Begay, and Ashley C. Teren. 2021. Two-Eyed Seeing: Dine (Navajo) Astronomy Live (virtual) Show booklet, January 29, 2021. Indigenous Education Institute and Native Skywatchers. https://www.nativeskywatchers.com/articles/Two%20Eyed%20Seeing%20Dine%20Booklet-final-screen-version-linked.pdf [read directly]",
+    "MB2010": "Maryboy, Nancy C., and David Begay. 2010. Sharing the Skies: Navajo Astronomy. Tucson: Rio Nuevo Publishers. https://www.sharingtheskies.com/ [NOT read directly; known through MBT2017 and IEI2021, which are by the same authors]",
+    "NASA2006": "NASA Astrobiology Institute and ArtReach International, in partnership with the Navajo Nation Council, Office of the Speaker. c. 2006. So' Baa Hane' - Story of the Stars: Educational Activities Weaving NASA Science and Navajo Knowledge. Includes an excerpt from 'So' Diyin Dine'e', told by Irvin K. James, 2001, transcribed by Sylvia Jackson. https://astrobiology.nasa.gov/uploads/filer_public/d7/fd/d7fdeb5d-549c-4248-b219-02e3e125b56e/storystars-2.pdf (landing page: https://astrobiology.nasa.gov/education/nasa-and-the-navajo-nation/story-of-the-stars/) [read directly; publication year taken from the NASA landing page]",
+    "GP1987": "Griffin-Pierce, Trudy. 1987. Power Through Order: Ethnoastronomy in Navajo Sandpaintings of the Heavens. PhD dissertation, University of Arizona. http://hdl.handle.net/10150/184238 [read directly, but only as the repository's noisy OCR text layer; page numbers not reliably recoverable]",
+    "GP1992": "Griffin-Pierce, Trudy. 1992. Earth Is My Mother, Sky Is My Father: Space, Time, and Astronomy in Navajo Sandpainting. Albuquerque: University of New Mexico Press. [NOT read directly; cited through Schulz and GP1997; GP1987 is its dissertation precursor]",
+    "GP1997": "Griffin-Pierce, Trudy. 1997. 'When I Am Lonely the Mountains Call Me': The Impact of Sacred Geography on Navajo Psychological Well Being. American Indian and Alaska Native Mental Health Research 7(3). https://coloradosph.cuanschutz.edu/docs/librariesprovider205/journal_files/vol7/7_3_1997_1_griffin-pierce.pdf [read directly]",
+    "Haile1947": "Haile, Berard. 1947. Starlore Among the Navaho. Santa Fe: Museum of Navajo Ceremonial Art (reprinted 1977, William Gannon). [NOT read directly; cited through GP1987 and Schulz, who quote it]",
+    "Schulz": "Schulz, Teresa M. (date not legible in the PDF text layer). Mask of the Black God: The Pleiades in Navajo Cosmology. National Center for Case Study Teaching in Science. https://static.nsta.org/case_study_docs/case_studies/pleiades.pdf [read directly; secondary source quoting Haile 1947 and Griffin-Pierce 1992]",
+    "Chamberlain1983": "Chamberlain, Von Del. 1983. Navajo Constellations in Literature, Art, Artifact and a New Mexico Rock Art Site. Archaeoastronomy 6(1-4): 45-58. [NOT read directly; known through the summary in GP1987 and a citation listing]",
+    "NHMU-stars": "Natural History Museum of Utah. n.d. Placing the Stars Story. Navajo Basket Explorer. https://baskets.nhmu.utah.edu/node/13 [read directly]",
+    "NHMU-rabbit": "Natural History Museum of Utah. n.d. Rabbit Symbolism. Navajo Basket Explorer. https://baskets.nhmu.utah.edu/node/69 [read via automated page summary]",
+    "NHMU-mountains": "Natural History Museum of Utah. n.d. Four Sacred Mountains. Navajo Basket Explorer. https://baskets.nhmu.utah.edu/node/16 [read via automated page summary]",
+    "UtahArchives2017": "Utah Division of Archives and Records Service. 2017 (December 13). Coyote Stories and Folk Tales from the San Juan County School District. https://archives.utah.gov/2017/12/13/coyote-stories-folktales/ [read directly]",
+    "ICT2026": "Benallie, Kalle. 2026 (January 12). Winter stories: 'Bring the tobacco, turn off the recorder'. ICT News. https://ictnews.org/?p=324312 [read via automated page summary]",
+    "Hillerman-nightskies": "University of New Mexico Libraries, Tony Hillerman Portal. n.d. Night Skies of Hillerman Country (encyclopedia entry citing Maryboy and Begay 2010). https://ehillerman.unm.edu/3541 [read via automated page summary; tertiary source]",
+    "DiscoverNavajo": "Navajo Tourism Department (Navajo Nation). n.d. Authentic Hogan Stays: A Cultural Experience to Remember. Discover Navajo. https://www.discovernavajo.com/stay-in-a-hogan/ [read via automated page summary]",
+    "STS-site": "Indigenous Education Institute. n.d. Sharing the Skies (website). https://www.sharingtheskies.com/ [read via automated page summary]",
+    "Stellarium-SC": "Stellarium contributors. Navajo sky culture (index.json, description.md), contributed by Karrie Berglund of Digitalis Education Solutions, Inc., based primarily on the book Star Trails - Navajo by Don Childrey. License stated in description.md: GNU GPL v2.0. https://github.com/Stellarium/stellarium-skycultures/tree/master/navajo [read directly]",
+    "Stellarium-main": "Stellarium contributors. skycultures/navajo in the main Stellarium repository (a slightly different, more recently edited version of the same figures; same GNU GPL v2.0 statement). https://github.com/Stellarium/stellarium/tree/master/skycultures/navajo [read directly]",
+    "HYG": "Nash, David (astronexus). HYG Database v3.8, used only to translate HIP numbers into star names and positions. https://github.com/astronexus/HYG-Database [read directly]. HIP 78727 was checked against the Hipparcos main catalogue (VizieR I/239).",
+    "NOIRLab-const": "NSF NOIRLab. 88 Constellations education pages, e.g. Corvus: https://noirlab.edu/public/education/constellations/corvus/ [read directly; used for general seasonal visibility of Western constellations]"
+  },
+  "constellations": [
+    {
+      "id": "nahookos-bika",
+      "navajoName": "Náhookǫs Bi'ką'",
+      "nameVariants": [
+        "Náhookǫs Biką'ii",
+        "Náhookǫs Biką'įį",
+        "Náhookos Bi'ka'"
+      ],
+      "englishName": "Male Revolving One (also Revolving Male, Whirling Male)",
+      "westernEquivalent": "The Big Dipper and other stars of Ursa Major. The Stellarium figure also reaches into Canes Venatici and to Thuban in Draco.",
+      "stars": [
+        62956,
+        64906,
+        67301,
+        65378,
+        60485,
+        68756,
+        59774,
+        54061,
+        46733,
+        45075,
+        42527,
+        53910,
+        51459,
+        48402,
+        47006,
+        58001,
+        62223,
+        63125
+      ],
+      "lines": [
+        [
+          62956,
+          64906
+        ],
+        [
+          64906,
+          67301
+        ],
+        [
+          67301,
+          65378
+        ],
+        [
+          65378,
+          62956
+        ],
+        [
+          60485,
+          62956
+        ],
+        [
+          62956,
+          68756
+        ],
+        [
+          62956,
+          59774
+        ],
+        [
+          59774,
+          54061
+        ],
+        [
+          54061,
+          46733
+        ],
+        [
+          46733,
+          45075
+        ],
+        [
+          45075,
+          42527
+        ],
+        [
+          54061,
+          53910
+        ],
+        [
+          53910,
+          51459
+        ],
+        [
+          51459,
+          48402
+        ],
+        [
+          48402,
+          47006
+        ],
+        [
+          53910,
+          58001
+        ],
+        [
+          58001,
+          60485
+        ],
+        [
+          60485,
+          62223
+        ],
+        [
+          62223,
+          63125
+        ]
+      ],
+      "linesAlt": [
+        [
+          67429,
+          67848
+        ],
+        [
+          67848,
+          65378
+        ],
+        [
+          65378,
+          64839
+        ],
+        [
+          64839,
+          61611
+        ],
+        [
+          64839,
+          64906
+        ],
+        [
+          64906,
+          67301
+        ],
+        [
+          67301,
+          67429
+        ],
+        [
+          61611,
+          62956
+        ],
+        [
+          62956,
+          68756
+        ],
+        [
+          62956,
+          59774
+        ],
+        [
+          59774,
+          54061
+        ],
+        [
+          54061,
+          46733
+        ],
+        [
+          46733,
+          45075
+        ],
+        [
+          45075,
+          42527
+        ],
+        [
+          54061,
+          53910
+        ],
+        [
+          53910,
+          51459
+        ],
+        [
+          51459,
+          48402
+        ],
+        [
+          48402,
+          47006
+        ],
+        [
+          53910,
+          58001
+        ],
+        [
+          58001,
+          60485
+        ],
+        [
+          60485,
+          61611
+        ],
+        [
+          60485,
+          62223
+        ],
+        [
+          62223,
+          63125
+        ]
+      ],
+      "simpleLines": [
+        [
+          54061,
+          53910
+        ],
+        [
+          53910,
+          58001
+        ],
+        [
+          58001,
+          59774
+        ],
+        [
+          59774,
+          54061
+        ],
+        [
+          59774,
+          62956
+        ],
+        [
+          62956,
+          65378
+        ],
+        [
+          65378,
+          67301
+        ]
+      ],
+      "simpleLinesNote": "Plain seven-star Big Dipper (Dubhe, Merak, Phecda, Megrez, Alioth, Mizar, Alkaid). Standard Western asterism lines, offered as a license-free fallback. Irvin K. James describes the pattern as made of seven stones (NASA2006).",
+      "season": "Visible all year in the northern sky, circling Polaris. In one published telling it presides over the fall and winter activities and the winter healing ceremonies (NASA2006).",
+      "summary": "Náhookǫs Bi'ką', the Male Revolving One, is the Navajo constellation built around the Big Dipper. With the Female Revolving One it circles the Central Fire (Polaris), and Diné teachers describe the three together as one constellation (MBT2017).",
+      "story": "Diné educators Nancy Maryboy and David Begay describe this figure as a male warrior and leader, a father who protects and provides for his family (MBT2017). The word Náhookǫs refers to its double motion: it turns over as it travels around the North Star (MBT2017). In a telling by Irvin K. James, First Man laid out this pattern with seven stones on a buckskin, and it was placed in the northern sky beside the fire hearth (NASA2006). A chanter interviewed by Trudy Griffin-Pierce described the two Náhookǫs as a couple at home around their fire, an example of staying with one's family and carrying out family responsibilities (GP1987). Interpretations differ by ceremonial specialty; other chanters linked the pair to the bows of the Hero Twins (GP1987).",
+      "teachings": "Protection, leadership, providing for one's family, and the balance of male and female as complementary partners (MBT2017). Staying close to home and family (GP1987).",
+      "art": "One of the eight primary constellations drawn on Father Sky in sandpaintings of the heavens (GP1987).",
+      "sourceKeys": [
+        "MBT2017",
+        "NASA2006",
+        "GP1987",
+        "Stellarium-SC",
+        "Stellarium-main",
+        "HYG"
+      ],
+      "confidence": "high",
+      "confidenceNote": "All sources read agree it includes the Big Dipper. How far the figure extends beyond the Dipper is not settled. Line figure taken from the Stellarium Navajo sky culture (GNU GPL v2.0), which is a modern drawing based on Don Childrey's book, not a traditional star list. Several vertices are faint stars (magnitude 6 to 10) used only to shape the drawing.",
+      "image": "big-dipper.jpg"
+    },
+    {
+      "id": "nahookos-biaad",
+      "navajoName": "Náhookǫs Bi'áád",
+      "nameVariants": [
+        "Náhookǫs Ba'áadii",
+        "Náhookǫs Ba'áádii",
+        "Náhookos Bi'áád"
+      ],
+      "englishName": "Female Revolving One (also Revolving Female, Whirling Female)",
+      "westernEquivalent": "Cassiopeia in most sources. A minority of published sources identify it as Ursa Minor (the Little Dipper).",
+      "stars": [
+        13268,
+        9220,
+        8886,
+        7956,
+        9480,
+        4427,
+        746,
+        110991,
+        2920,
+        116584,
+        6686,
+        12239,
+        11569
+      ],
+      "lines": [
+        [
+          13268,
+          9220
+        ],
+        [
+          9220,
+          8886
+        ],
+        [
+          8886,
+          7956
+        ],
+        [
+          7956,
+          9480
+        ],
+        [
+          7956,
+          4427
+        ],
+        [
+          4427,
+          746
+        ],
+        [
+          746,
+          110991
+        ],
+        [
+          746,
+          2920
+        ],
+        [
+          2920,
+          116584
+        ],
+        [
+          2920,
+          6686
+        ],
+        [
+          6686,
+          9220
+        ],
+        [
+          8886,
+          12239
+        ],
+        [
+          12239,
+          11569
+        ],
+        [
+          11569,
+          8886
+        ]
+      ],
+      "linesAlt": [
+        [
+          13268,
+          10000
+        ],
+        [
+          10000,
+          8886
+        ],
+        [
+          8886,
+          7984
+        ],
+        [
+          7984,
+          9480
+        ],
+        [
+          8886,
+          10388
+        ],
+        [
+          7984,
+          4427
+        ],
+        [
+          4427,
+          746
+        ],
+        [
+          746,
+          110991
+        ],
+        [
+          746,
+          2920
+        ],
+        [
+          2920,
+          116584
+        ],
+        [
+          2920,
+          6686
+        ],
+        [
+          6686,
+          10000
+        ],
+        [
+          10388,
+          10557
+        ],
+        [
+          10557,
+          12222
+        ],
+        [
+          12222,
+          11569
+        ],
+        [
+          11569,
+          9909
+        ],
+        [
+          9909,
+          10388
+        ]
+      ],
+      "simpleLines": [
+        [
+          746,
+          3179
+        ],
+        [
+          3179,
+          4427
+        ],
+        [
+          4427,
+          6686
+        ],
+        [
+          6686,
+          8886
+        ]
+      ],
+      "simpleLinesNote": "Plain five-star W of Cassiopeia (Caph, Schedar, Gamma Cas, Ruchbah, Segin). Standard Western asterism lines, offered as a license-free fallback. Irvin K. James describes the pattern as made of five stones (NASA2006). Note that the Stellarium figure does not use Schedar (HIP 3179).",
+      "season": "Visible all year in the northern sky, opposite the Big Dipper across Polaris. In one published telling it presides over the spring and summer ceremonies (NASA2006).",
+      "summary": "Náhookǫs Bi'áád, the Female Revolving One, is the partner of the Male Revolving One and is usually identified with Cassiopeia. She circles the Central Fire (Polaris) on the opposite side from her partner (MBT2017).",
+      "story": "She is described as a woman who stands for motherhood and regeneration, bringing growth, stability in the home, and the strength needed for harmony (MBT2017). In place of a bow and arrow, her tools are the grinding stone and stirring sticks, so that she can always feed her family (MBT2017). In the telling by Irvin K. James, First Woman made this pattern with five stones, and the pair were set to revolve around their own fire hearth, the North Star (NASA2006). James adds that the patterns show the proper roles and responsibilities of families (NASA2006).",
+      "teachings": "Motherhood, regeneration, nourishment, and stability of the home; male and female as a complementary pair (MBT2017, NASA2006).",
+      "art": "One of the eight primary constellations drawn on Father Sky in sandpaintings of the heavens (GP1987).",
+      "sourceKeys": [
+        "MBT2017",
+        "NASA2006",
+        "GP1987",
+        "NHMU-stars",
+        "Stellarium-SC",
+        "Stellarium-main",
+        "HYG"
+      ],
+      "confidence": "medium",
+      "confidenceNote": "Cassiopeia according to MBT2017, NASA2006, Stellarium, and the chanters interviewed in GP1987. GP1987's catalogue also records older sources (Klah/Wheelwright, O'Bryan, Wyman, Yazzie) that give Ursa Minor, and NHMU-stars calls it the Little Dipper. Line figure taken from the Stellarium Navajo sky culture (GNU GPL v2.0), which is a modern drawing based on Don Childrey's book, not a traditional star list. Several vertices are faint stars (magnitude 6 to 10) used only to shape the drawing.",
+      "image": "cassiopeia.jpg"
+    },
+    {
+      "id": "nahookos-biko",
+      "navajoName": "Náhookǫs Bikǫ'",
+      "nameVariants": [
+        "Náhookos Bikǫ'",
+        "Nahookos Biko'"
+      ],
+      "englishName": "Central Fire (North Star)",
+      "westernEquivalent": "Polaris (Alpha Ursae Minoris)",
+      "stars": [
+        11767
+      ],
+      "lines": [],
+      "season": "Visible all year. It stays in nearly the same place in the north while the other stars turn around it.",
+      "summary": "Náhookǫs Bikǫ', the Central Fire, is Polaris, the North Star. It is the hearth fire at the center of the cosmic home, and the Male and Female Revolving Ones circle it the way a family gathers around the fire in a hogan (MBT2017, NASA2006).",
+      "story": "Maryboy and Begay explain that this star stands for the central fire of a hogan, the traditional Navajo home (MBT2017). Because it appears not to move, it gives stability to the cosmic home and guidance to the other stars (MBT2017). It is the relationship that joins the two Náhookǫs into one constellation, and it is also said to represent human consciousness (MBT2017). In Irvin K. James's telling, First Man and First Woman placed their star patterns in the north with their own fire hearth between them (NASA2006). In some tellings Coyote claimed the North Star for himself (MBT2017, UtahArchives2017).",
+      "teachings": "Stability, centeredness, balance, and guidance; the home fire that holds a family together (MBT2017).",
+      "art": "The North Star is woven at the center of the Navajo ceremonial basket, with the design spiraling out from it (MBT2017).",
+      "sourceKeys": [
+        "MBT2017",
+        "NASA2006",
+        "GP1987",
+        "UtahArchives2017",
+        "HYG"
+      ],
+      "confidence": "high",
+      "confidenceNote": "Not present as a separate figure in the Stellarium Navajo data. HIP 11767 is the standard catalogue number for Polaris (checked in HYG).",
+      "image": "polaris.jpg"
+    },
+    {
+      "id": "dilyehe",
+      "navajoName": "Dilyéhé",
+      "nameVariants": [
+        "Dilyehe"
+      ],
+      "englishName": "No single agreed translation. Glosses in print include Pin-like Sparkles, Sparkling Seeds, and Sparkling Figure.",
+      "westernEquivalent": "The Pleiades (M45) in Taurus",
+      "stars": [
+        17847,
+        17851,
+        17702,
+        17608,
+        17499,
+        17531
+      ],
+      "lines": [
+        [
+          17847,
+          17851
+        ],
+        [
+          17851,
+          17702
+        ],
+        [
+          17702,
+          17847
+        ],
+        [
+          17702,
+          17608
+        ],
+        [
+          17608,
+          17499
+        ],
+        [
+          17499,
+          17531
+        ],
+        [
+          17531,
+          17702
+        ]
+      ],
+      "linesAlt": [
+        [
+          17847,
+          17851
+        ],
+        [
+          17851,
+          17702
+        ],
+        [
+          17702,
+          17847
+        ],
+        [
+          17702,
+          17608
+        ],
+        [
+          17608,
+          17499
+        ],
+        [
+          17499,
+          17531
+        ],
+        [
+          17531,
+          17702
+        ]
+      ],
+      "season": "Evening sky from late October to about the end of April. It sets in the evening twilight in early May and returns before dawn in late June or early July (MBT2017, GP1987).",
+      "summary": "Dilyéhé is the Pleiades star cluster. It is the Navajo constellation of timekeeping and planting: corn is planted in the weeks when Dilyéhé is out of sight, from early May to its dawn return in late June or early July (MBT2017).",
+      "story": "A well known saying is that Dilyéhé should not see you plant your seeds: planting belongs to the weeks after the cluster sets in the west in early May and before it rises again before dawn (MBT2017, GP1987). Plant too early and a late frost kills the seedlings, plant too late and the corn will not ripen before autumn frost (MBT2017). Chanters also use its height in the sky as a night clock to time the songs of all-night ceremonies so that the last song meets the dawn (GP1987, Schulz). In the story recorded by Father Berard Haile, Black God stamped his foot until the cluster moved from his ankle to his temple, where it is still shown on his mask (Schulz, GP1987). Other stories speak of a group of boys followed by a woman as they go over a hill, of mischievous boys who snatch late-planted seeds, and of a family of several generations (MBT2017).",
+      "teachings": "Order, right timing, and living by the seasons. Stories of the cluster as a family carry values about raising children and the continuity of generations (MBT2017).",
+      "art": "Shown on the left temple of Black God's mask (Schulz, GP1987). One of the eight primary constellations in sandpaintings of the heavens, and still made as a winter string figure (GP1987).",
+      "sourceKeys": [
+        "MBT2017",
+        "GP1987",
+        "Schulz",
+        "Haile1947",
+        "Stellarium-SC",
+        "HYG"
+      ],
+      "confidence": "high",
+      "confidenceNote": "All sources agree on the Pleiades. Stellarium links six stars: Atlas, Pleione, Alcyone, Merope, Electra, Taygeta. The lines are identical in both Stellarium repositories. Line figure taken from the Stellarium Navajo sky culture (GNU GPL v2.0), which is a modern drawing based on Don Childrey's book, not a traditional star list. Several vertices are faint stars (magnitude 6 to 10) used only to shape the drawing.",
+      "image": "pleiades.jpg"
+    },
+    {
+      "id": "atse-etsozi",
+      "navajoName": "Átsé Ets'ózí",
+      "nameVariants": [
+        "'Átsé'ets'ózí",
+        "Átsé Ets'ósí",
+        "Atse Etsozi"
+      ],
+      "englishName": "First Slender One (also First Slim One)",
+      "westernEquivalent": "Orion",
+      "stars": [
+        22957,
+        22449,
+        22549,
+        22797,
+        28614,
+        27989,
+        28686,
+        29508,
+        29138,
+        26207,
+        25336,
+        25930,
+        25281,
+        24436,
+        26311,
+        26727,
+        26199,
+        27366
+      ],
+      "lines": [
+        [
+          22957,
+          22449
+        ],
+        [
+          22449,
+          22549
+        ],
+        [
+          22549,
+          22797
+        ],
+        [
+          28614,
+          27989
+        ],
+        [
+          28614,
+          28686
+        ],
+        [
+          28686,
+          29508
+        ],
+        [
+          29508,
+          29138
+        ],
+        [
+          29138,
+          28614
+        ],
+        [
+          27989,
+          26207
+        ],
+        [
+          27989,
+          25336
+        ],
+        [
+          27989,
+          25930
+        ],
+        [
+          25930,
+          25281
+        ],
+        [
+          25281,
+          24436
+        ],
+        [
+          25930,
+          26311
+        ],
+        [
+          26311,
+          26727
+        ],
+        [
+          26727,
+          27989
+        ],
+        [
+          26727,
+          26199
+        ],
+        [
+          26199,
+          27366
+        ]
+      ],
+      "linesAlt": [
+        [
+          22957,
+          22449
+        ],
+        [
+          22449,
+          22549
+        ],
+        [
+          22549,
+          22797
+        ],
+        [
+          28614,
+          27989
+        ],
+        [
+          28614,
+          28171
+        ],
+        [
+          28171,
+          28686
+        ],
+        [
+          28686,
+          29508
+        ],
+        [
+          29508,
+          29138
+        ],
+        [
+          29138,
+          28614
+        ],
+        [
+          27989,
+          26207
+        ],
+        [
+          27989,
+          25336
+        ],
+        [
+          27989,
+          25930
+        ],
+        [
+          25930,
+          25281
+        ],
+        [
+          25281,
+          24436
+        ],
+        [
+          25930,
+          26311
+        ],
+        [
+          26311,
+          26727
+        ],
+        [
+          26727,
+          27989
+        ],
+        [
+          26727,
+          26199
+        ],
+        [
+          26199,
+          27366
+        ]
+      ],
+      "season": "Winter evening sky. Seen in every season except part of the summer (MBT2017).",
+      "summary": "Átsé Ets'ózí, the First Slender One, is Orion. He is pictured as a young man in the prime of life, a warrior with bow and arrow who protects his people, and like Dilyéhé he is tied to the planting calendar (MBT2017).",
+      "story": "Maryboy and Begay describe Átsé Ets'ózí as a young warrior carrying a bow and arrow (MBT2017). He is often spoken of as the son-in-law of Átsé Etsoh, the First Big One in Scorpius (MBT2017). In keeping with the traditional rule that a son-in-law and mother-in-law avoid meeting, the two constellations are never in the sky at the same time: as one rises the other has set (MBT2017). A chanter told Griffin-Pierce that a curved line of stars beside the figure is his digging stick, and that planting begins when that stick is seen at twilight in late April or early May (GP1987).",
+      "teachings": "Protection of the people, respect for kinship rules, and attention to the right time for planting (MBT2017, GP1987).",
+      "art": "One of the eight primary constellations in sandpaintings of the heavens, and still made as a winter string figure (GP1987).",
+      "sourceKeys": [
+        "MBT2017",
+        "GP1987",
+        "Stellarium-SC",
+        "Stellarium-main",
+        "HYG"
+      ],
+      "confidence": "high",
+      "confidenceNote": "All sources read identify it with Orion. Line figure taken from the Stellarium Navajo sky culture (GNU GPL v2.0), which is a modern drawing based on Don Childrey's book, not a traditional star list. Several vertices are faint stars (magnitude 6 to 10) used only to shape the drawing.",
+      "image": "orion.jpg"
+    },
+    {
+      "id": "hastiin-sikaii",
+      "navajoName": "Hastiin Sik'aí'ií",
+      "nameVariants": [
+        "Hastiin Sik'ai'í",
+        "Hastiin Sik'aí'í",
+        "Hastiin Sik'ai'i"
+      ],
+      "englishName": "Man with Feet Apart (also Man with Legs Ajar, Man with a Firm Stance)",
+      "westernEquivalent": "Corvus plus surrounding stars. The Stellarium figure reaches into Virgo, Crater, Hydra and Centaurus.",
+      "stars": [
+        61941,
+        64238,
+        61740,
+        60965,
+        61359,
+        62683,
+        59316,
+        59199,
+        57936,
+        59803,
+        60019,
+        56633,
+        60816,
+        60900,
+        59961,
+        59872,
+        61578,
+        61542
+      ],
+      "lines": [
+        [
+          61941,
+          64238
+        ],
+        [
+          64238,
+          61740
+        ],
+        [
+          61740,
+          60965
+        ],
+        [
+          60965,
+          61359
+        ],
+        [
+          61359,
+          62683
+        ],
+        [
+          61359,
+          59316
+        ],
+        [
+          59316,
+          59199
+        ],
+        [
+          59199,
+          57936
+        ],
+        [
+          59316,
+          59803
+        ],
+        [
+          59803,
+          60019
+        ],
+        [
+          60019,
+          56633
+        ],
+        [
+          60019,
+          60816
+        ],
+        [
+          60816,
+          61740
+        ],
+        [
+          60816,
+          60900
+        ],
+        [
+          60900,
+          59961
+        ],
+        [
+          59961,
+          59872
+        ],
+        [
+          59872,
+          61578
+        ],
+        [
+          61578,
+          61542
+        ],
+        [
+          61542,
+          60900
+        ]
+      ],
+      "linesAlt": [
+        [
+          61941,
+          64238
+        ],
+        [
+          64238,
+          61740
+        ],
+        [
+          61740,
+          60965
+        ],
+        [
+          60965,
+          61359
+        ],
+        [
+          61359,
+          62683
+        ],
+        [
+          61359,
+          59316
+        ],
+        [
+          59316,
+          59199
+        ],
+        [
+          59199,
+          57936
+        ],
+        [
+          59316,
+          59803
+        ],
+        [
+          59803,
+          60019
+        ],
+        [
+          60019,
+          56633
+        ],
+        [
+          60019,
+          60816
+        ],
+        [
+          60816,
+          61740
+        ],
+        [
+          60816,
+          60900
+        ],
+        [
+          60900,
+          59961
+        ],
+        [
+          59961,
+          59872
+        ],
+        [
+          59872,
+          61578
+        ],
+        [
+          61578,
+          61542
+        ],
+        [
+          61542,
+          60900
+        ]
+      ],
+      "season": "Rises before dawn in early October and is fully up in the morning sky in November, marking the parting of the warm and cold seasons (MBT2017). In the evening sky it is a spring constellation (NOIRLab-const).",
+      "summary": "Hastiin Sik'aí'ií, the Man with Feet Apart, includes the Western constellation Corvus but is much larger, with 32 stars in the Navajo figure (MBT2017). Its dawn appearance in October and November marks the turn from summer to winter and signals that the major winter ceremonies can begin (MBT2017).",
+      "story": "This figure stands with his legs planted wide, and he represents solidarity, strength, and the continuity of cycles (MBT2017). He appears before dawn in early October, in the month called Ghąąjį', the parting of the seasons, and is fully visible by November (MBT2017). A chanter interviewed by Griffin-Pierce associated him with concentration and searching, like someone who steps outside the hogan, shades his eyes, and scans the horizon for a person who has gone away (GP1987). In the placement story recorded by Haile, he was the first constellation that Black God set in the sky, in the east (GP1987).",
+      "teachings": "Strength, steadiness, concentration, and awareness of the changing seasons (MBT2017, GP1987).",
+      "art": "One of the eight primary constellations in sandpaintings of the heavens (GP1987).",
+      "sourceKeys": [
+        "MBT2017",
+        "GP1987",
+        "Haile1947",
+        "Stellarium-SC",
+        "NOIRLab-const",
+        "HYG"
+      ],
+      "confidence": "medium",
+      "confidenceNote": "Corvus according to MBT2017, Stellarium, Haile, and the chanters in GP1987. GP1987's catalogue also records sources (O'Bryan, Wyman, Brewer) that identified this name with Orion. MBT2017 says the Navajo figure has 32 stars; the Stellarium figure uses 18 and is identical in both repositories. Line figure taken from the Stellarium Navajo sky culture (GNU GPL v2.0), which is a modern drawing based on Don Childrey's book, not a traditional star list. Several vertices are faint stars (magnitude 6 to 10) used only to shape the drawing.",
+      "image": "corvus.jpg"
+    },
+    {
+      "id": "atse-etsoh",
+      "navajoName": "Átsé Etsoh",
+      "nameVariants": [
+        "'Átsé'etsoh",
+        "Atse Etsoh"
+      ],
+      "englishName": "First Big One",
+      "westernEquivalent": "The upper (front) part of Scorpius plus adjacent stars. The Stellarium figure extends into Ophiuchus, Libra and Lupus.",
+      "stars": [
+        79593,
+        78727,
+        76333,
+        77853,
+        76470,
+        75177,
+        78401,
+        78265,
+        78104,
+        77634,
+        78384,
+        81266,
+        82396,
+        82514,
+        80975,
+        80894,
+        81377,
+        84012,
+        79375,
+        79882
+      ],
+      "lines": [
+        [
+          79593,
+          78727
+        ],
+        [
+          78727,
+          76333
+        ],
+        [
+          76333,
+          77853
+        ],
+        [
+          77853,
+          76470
+        ],
+        [
+          76470,
+          75177
+        ],
+        [
+          78727,
+          78401
+        ],
+        [
+          78401,
+          78265
+        ],
+        [
+          78265,
+          78104
+        ],
+        [
+          78104,
+          77634
+        ],
+        [
+          77634,
+          78384
+        ],
+        [
+          78104,
+          81266
+        ],
+        [
+          81266,
+          82396
+        ],
+        [
+          82396,
+          82514
+        ],
+        [
+          81266,
+          80975
+        ],
+        [
+          80975,
+          80894
+        ],
+        [
+          80894,
+          81377
+        ],
+        [
+          81377,
+          84012
+        ],
+        [
+          81377,
+          79375
+        ],
+        [
+          79375,
+          79882
+        ],
+        [
+          79375,
+          79593
+        ]
+      ],
+      "linesAlt": [
+        [
+          80248,
+          80840
+        ],
+        [
+          80840,
+          80862
+        ],
+        [
+          80862,
+          79593
+        ],
+        [
+          79593,
+          79545
+        ],
+        [
+          79545,
+          80248
+        ],
+        [
+          80248,
+          80016
+        ],
+        [
+          80016,
+          78727
+        ],
+        [
+          78727,
+          76333
+        ],
+        [
+          76333,
+          77853
+        ],
+        [
+          77853,
+          76470
+        ],
+        [
+          76470,
+          75177
+        ],
+        [
+          78727,
+          78401
+        ],
+        [
+          78401,
+          78265
+        ],
+        [
+          78265,
+          78104
+        ],
+        [
+          78104,
+          77634
+        ],
+        [
+          77634,
+          78384
+        ],
+        [
+          78104,
+          81266
+        ],
+        [
+          81266,
+          82396
+        ],
+        [
+          82396,
+          82514
+        ],
+        [
+          81266,
+          80975
+        ],
+        [
+          80975,
+          80894
+        ],
+        [
+          80894,
+          81377
+        ],
+        [
+          81377,
+          84012
+        ],
+        [
+          81377,
+          80016
+        ]
+      ],
+      "season": "Summer evening sky, low in the south. It is never in the sky at the same time as Orion (MBT2017).",
+      "summary": "Átsé Etsoh, the First Big One, is an elderly man with a cane and a basket of seeds, seen in the upper part of Scorpius and neighboring stars (MBT2017). He stands for the wisdom and steadiness that come with old age (MBT2017).",
+      "story": "Maryboy and Begay describe Átsé Etsoh as an elder whose cane gives strength and stability and whose basket stands for the whole cosmos and for regeneration (MBT2017). A chanter told Griffin-Pierce that he needs the cane because he is an old man whose limbs are weak (GP1987). He is paired with Átsé Ets'ózí (Orion) as an in-law, and because in-laws traditionally avoid one another the two are never seen in the sky together (MBT2017). One chanter interviewed by Griffin-Pierce arranged the eight main constellations as four male and female pairs standing for four stages of life, and another said that this figure with its cane represents old age (GP1987).",
+      "teachings": "Respect for elders and for the wisdom, assurance, and stability of old age (MBT2017).",
+      "art": "One of the eight primary constellations in sandpaintings of the heavens, where the cane is part of the figure (GP1987).",
+      "sourceKeys": [
+        "MBT2017",
+        "GP1987",
+        "Stellarium-SC",
+        "Stellarium-main",
+        "HYG"
+      ],
+      "confidence": "medium",
+      "confidenceNote": "Sources agree on the front or upper part of Scorpius, but the exact star list differs: one chanter in GP1987 included part of Sagittarius, and the Stellarium figure does not use Antares (HIP 80763) as a vertex. HIP 78727 is Xi Scorpii (not in HYG; checked in the Hipparcos catalogue). Line figure taken from the Stellarium Navajo sky culture (GNU GPL v2.0), which is a modern drawing based on Don Childrey's book, not a traditional star list. Several vertices are faint stars (magnitude 6 to 10) used only to shape the drawing.",
+      "image": "scorpius.jpg"
+    },
+    {
+      "id": "gah-heetee",
+      "navajoName": "Gah Heet'e'ii",
+      "nameVariants": [
+        "Gah Hahat'ee",
+        "Gah Heeht'e'ii",
+        "Gah heet'e'ii"
+      ],
+      "englishName": "Rabbit Tracks",
+      "westernEquivalent": "The curved tail of Scorpius (Shaula, Lesath, Kappa and Iota-1 Scorpii in the Stellarium figure)",
+      "stars": [
+        85927,
+        86670,
+        87073,
+        85696
+      ],
+      "lines": [
+        [
+          85927,
+          86670
+        ],
+        [
+          86670,
+          87073
+        ],
+        [
+          86670,
+          85696
+        ]
+      ],
+      "linesAlt": [
+        [
+          85927,
+          86670
+        ],
+        [
+          86670,
+          87073
+        ],
+        [
+          86670,
+          85696
+        ]
+      ],
+      "season": "Summer and early fall evening sky, low in the south and southwest. It tilts toward the west as fall goes on (MBT2017).",
+      "summary": "Gah Heet'e'ii, Rabbit Tracks, is the hooked tail of Scorpius, seen as the prints of a leaping rabbit (MBT2017). Its changing tilt told hunters when the hunting season could open (MBT2017, GP1987).",
+      "story": "The stars form the pattern a running rabbit leaves on the ground (MBT2017). According to the chanter Hosteen Klah, as recorded by Franc Newcomb, hunters put away their bows while the constellation stood in one position, and hunting began only when it tipped over, because by then young deer and antelope no longer depended on their mothers (GP1987). Maryboy and Begay give the same teaching: when Rabbit Tracks turns on its side in early fall the fawns are old enough to survive, and deer hunting can begin (MBT2017). A chanter told Griffin-Pierce that the constellation honors the rabbit, an important food animal before farming (GP1987).",
+      "teachings": "Restraint and care in hunting: animals are left alone while their young depend on them. Gratitude toward the animals that feed people (MBT2017, GP1987).",
+      "art": "One of the eight primary constellations in sandpaintings of the heavens (GP1987).",
+      "sourceKeys": [
+        "MBT2017",
+        "GP1987",
+        "NHMU-rabbit",
+        "Stellarium-SC",
+        "HYG"
+      ],
+      "confidence": "medium",
+      "confidenceNote": "Tail of Scorpius according to MBT2017, NHMU, Stellarium, and the chanters in GP1987. GP1987 also records older sources (Haile, the Franciscan Fathers, O'Bryan, Wyman) that placed Rabbit Tracks in or under Canis Major. Lines are identical in both Stellarium repositories. Line figure taken from the Stellarium Navajo sky culture (GNU GPL v2.0), which is a modern drawing based on Don Childrey's book, not a traditional star list. Several vertices are faint stars (magnitude 6 to 10) used only to shape the drawing.",
+      "image": "scorpius.jpg"
+    },
+    {
+      "id": "yikaisdaha",
+      "navajoName": "Yikáísdáhá",
+      "nameVariants": [
+        "Yikáísídáhá",
+        "Yikáísdáhí"
+      ],
+      "englishName": "That Which Awaits the Dawn (Awaits the Dawn)",
+      "westernEquivalent": "The Milky Way",
+      "stars": [],
+      "lines": [],
+      "season": "Visible in every season. In the pre-dawn hours of mid January it lies all the way around the horizon in a full circle (MBT2017).",
+      "summary": "Yikáísdáhá, That Which Awaits the Dawn, is the Milky Way. It is the last of the eight main Navajo constellations and stands for completeness and wholeness (MBT2017).",
+      "story": "Its name refers to the way its position shifts through the night and the year and tells when dawn is near; chanters told Griffin-Pierce it seems to glow more brightly just before daybreak (MBT2017, GP1987). In mid January, before dawn, the whole band lies along the horizon so that it can be seen in every direction (MBT2017). Published tellings give different origins. In the version recorded by Haile, Black God sprinkled it across the sky after placing the constellations (Schulz). In a museum retelling it formed when Coyote flung the remaining star material into the sky (NHMU-stars), and one chanter told of Coyote stealing ash bread whose ashes were strewn across the sky (GP1987).",
+      "teachings": "Completeness and wholeness; attention to the approach of dawn (MBT2017).",
+      "art": "Drawn in sandpaintings as a crosshatched line, showing how its position changes from one side of the sky to the other (MBT2017). One of the eight primary constellations on Father Sky (GP1987).",
+      "sourceKeys": [
+        "MBT2017",
+        "GP1987",
+        "Schulz",
+        "NHMU-stars"
+      ],
+      "confidence": "high",
+      "confidenceNote": "All sources agree on the Milky Way. No star list or line figure applies.",
+      "image": "milky-way.jpg"
+    },
+    {
+      "id": "maii-bizo",
+      "navajoName": "Ma'ii Bizǫ'",
+      "nameVariants": [
+        "Ma'iibizǫ'",
+        "Ma'ii Bizo'"
+      ],
+      "englishName": "Coyote Star",
+      "westernEquivalent": "Canopus (Alpha Carinae) in most sources",
+      "stars": [
+        30438
+      ],
+      "lines": [],
+      "season": "From Navajo country it is seen only briefly, very low and due south, around midnight near the winter solstice in late December (MBT2017).",
+      "summary": "Ma'ii Bizǫ' is the Coyote Star, usually identified as Canopus. In the star-placing story Coyote set one star in the south and named it for himself (MBT2017).",
+      "story": "When the Holy People were placing the stars, Coyote took one crystal, placed it in the south, and claimed it as his own (MBT2017). Seen from Navajo land, Canopus barely clears the southern horizon and follows a short, low arc, and its sparkling light is described as red-orange (MBT2017). Haile's source called Coyote's star the monthless star, because it is seen for less than a month (Schulz, GP1987). Griffin-Pierce notes that Coyote, true to character, left confusion behind: people still debate which star is really his (GP1997). Maryboy and Begay add that there are four Coyote Stars in all, including Polaris in the north (MBT2017).",
+      "teachings": "Coyote shows what impatience and self-interest lead to, and his disorder is part of how a larger order comes about (MBT2017, GP1997).",
+      "art": "No depiction noted in the sources read.",
+      "sourceKeys": [
+        "MBT2017",
+        "IEI2021",
+        "GP1997",
+        "GP1987",
+        "Schulz",
+        "NHMU-stars",
+        "HYG"
+      ],
+      "confidence": "medium",
+      "confidenceNote": "Canopus per MBT2017, NHMU, and the chanters in GP1987, but GP1997 and GP1987 say the identity is disputed, and some accounts speak of one star and others of three. HIP 30438 is the standard catalogue number for Canopus (checked in HYG).",
+      "image": "canopus-carina.jpg"
+    },
+    {
+      "id": "iini",
+      "navajoName": "Ii'ni",
+      "nameVariants": [
+        "Ii'ni'",
+        "I'ni'"
+      ],
+      "englishName": "Thunder (Thunderbird)",
+      "westernEquivalent": "A very large figure: Pegasus for the body, with a feather of six stars that begins with Denebola in Leo (MBT2017)",
+      "stars": [
+        57632
+      ],
+      "lines": [],
+      "season": "Builds up in the pre-dawn sky over many months. The first feather star (Denebola) rises before dawn in September or October, the feather is complete by February or March, and the body appears from March to May and stays through the summer (MBT2017).",
+      "summary": "Ii'ni, the Thunder constellation, covers a large part of the sky and appears piece by piece over many months (MBT2017). Its emergence goes with the first thunder of spring, which wakes the earth and ends the season of winter stories (MBT2017).",
+      "story": "Maryboy and Begay describe Thunder as a spring and summer constellation whose appearance in the dawn sky comes at about the time the first thunder sounds on earth (MBT2017). Together they signal the reawakening of plants, animals, and the seasonal cycles of life (MBT2017). The heart of the figure is a feather of six stars, each standing for a month and each marked by the first bright star rising in the east at dawn after the new crescent moon (MBT2017). It is described as related to the Bear constellation (IEI2021). Haile's list of constellations placed by Black God also includes Thunder (GP1987).",
+      "teachings": "The interconnection of all life: animals, plants, people, thunder, and lightning (MBT2017).",
+      "art": "No depiction noted in the sources read.",
+      "sourceKeys": [
+        "MBT2017",
+        "IEI2021",
+        "GP1987",
+        "HYG"
+      ],
+      "confidence": "low",
+      "confidenceNote": "Only MBT2017 and IEI2021 give a sky location, and only in outline. No line figure exists in Stellarium. The single HIP number listed is Denebola (HIP 57632), the one star the source names; the rest of the figure is not specified star by star.",
+      "image": "pegasus.jpg"
+    },
+    {
+      "id": "shash",
+      "navajoName": "Shash",
+      "nameVariants": [],
+      "englishName": "Bear",
+      "westernEquivalent": "Sagittarius (MBT2017)",
+      "stars": [],
+      "lines": [],
+      "season": "Its first stars appear in the pre-dawn sky in early spring (Hillerman-nightskies).",
+      "summary": "Shash, the Bear, is placed by Maryboy and Begay in the region of Sagittarius (MBT2017). Its return to the dawn sky in early spring is a sign of the coming warm season (Hillerman-nightskies, STS-site).",
+      "story": "The Bear is listed among the Navajo constellations by Maryboy and Begay, who locate it in Sagittarius and describe it as related to the Thunder constellation (MBT2017, IEI2021). A University of New Mexico reference entry based on their book says that when the tip of the Bear first shows before dawn in early spring, it was taken as a sign of coming rain, warmer air, and planting time (Hillerman-nightskies). Haile's list of constellations placed by Black God also includes a Bear (GP1987). No fuller narrative was found in the sources that could be read for this project.",
+      "teachings": "Watching the dawn sky for the signs of spring (Hillerman-nightskies).",
+      "art": "No depiction noted in the sources read.",
+      "sourceKeys": [
+        "MBT2017",
+        "IEI2021",
+        "Hillerman-nightskies",
+        "STS-site",
+        "GP1987"
+      ],
+      "confidence": "low",
+      "confidenceNote": "Single-source identification (MBT2017) given only at the level of a Western constellation, with no star list. Not in the Stellarium data.",
+      "image": "sagittarius.jpg"
+    },
+    {
+      "id": "tliish-tsoh",
+      "navajoName": "Tł'iish Tsoh",
+      "nameVariants": [
+        "Tłish Tsoh",
+        "Tł'iishtsoh"
+      ],
+      "englishName": "Big Snake",
+      "westernEquivalent": "Puppis and Canis Major (MBT2017)",
+      "stars": [],
+      "lines": [],
+      "season": "The Puppis and Canis Major region is a winter evening sky region for northern observers.",
+      "summary": "Tł'iish Tsoh, the Big Snake, is listed by Maryboy and Begay in the region of Puppis and Canis Major (MBT2017). It is one of the less often described Navajo constellations.",
+      "story": "Big Snake appears in Maryboy and Begay's list of Navajo constellations with the location Puppis and Canis Major (MBT2017). Griffin-Pierce's catalogue of Navajo star names also lists a Big Snake among the secondary constellations recorded by earlier ethnographers (GP1987). No story for this constellation was found in the sources that could be read for this project, so none is given here.",
+      "teachings": "Not documented in the sources read.",
+      "art": "No depiction noted in the sources read.",
+      "sourceKeys": [
+        "MBT2017",
+        "GP1987"
+      ],
+      "confidence": "low",
+      "confidenceNote": "Single-source identification with no star list. Not in the Stellarium data. The season statement is general astronomy, not from a Navajo source.",
+      "image": "canis-major.jpg"
+    },
+    {
+      "id": "so-doo-nidizidi",
+      "navajoName": "Sǫ' Doo Nidízídí",
+      "nameVariants": [
+        "Sǫ' Doo Ńdízídí",
+        "So' Doo Nidízídí",
+        "so' dondizidi (Haile's spelling as quoted)"
+      ],
+      "englishName": "Glossed in print both as Morning Star and as the monthless or no-month star",
+      "westernEquivalent": "Uncertain. Venus as morning star in one tradition of sources; Coyote's southern star (Canopus) in another.",
+      "stars": [],
+      "lines": [],
+      "season": "Not established.",
+      "summary": "Sǫ' Doo Nidízídí is a star name that published sources explain in two different ways: as the morning star, and as the monthless star that Coyote claimed (NHMU-stars, GP1987). The site should present it as uncertain.",
+      "story": "In the Natural History Museum of Utah's retelling of the star-placing story, Coyote sets out stars for himself, including Canopus and Sǫ' Doo Ńdízídí, which the museum translates as the morning star (NHMU-stars). Griffin-Pierce's catalogue records the same name as Morning Star and identifies it with Venus, citing the 1971 volume Navajo History published by Navajo Community College Press (GP1987). In Haile's 1947 account, however, a nearly identical name meaning the monthless star is the name Coyote gave to the single star he placed in the south (Schulz, GP1987). Griffin-Pierce's catalogue also lists a separate name, Sǫ'tsoh or Big Star, which the chanters she worked with identified as Venus (GP1987).",
+      "teachings": "Not documented in the sources read.",
+      "art": "No depiction noted in the sources read.",
+      "sourceKeys": [
+        "NHMU-stars",
+        "GP1987",
+        "Schulz",
+        "Haile1947"
+      ],
+      "confidence": "low",
+      "confidenceNote": "Sources conflict on what object the name refers to. No Hipparcos number applies if it is Venus, which is a planet.",
+      "image": null
+    },
+    {
+      "id": "so-ahotsii",
+      "navajoName": "Sǫ' Ahóts'i'í",
+      "nameVariants": [
+        "Sǫ' Ahots'i'i"
+      ],
+      "englishName": "Pinching Stars (also Doubtful Stars)",
+      "westernEquivalent": "The Hyades in Taurus; Griffin-Pierce's catalogue gives Aldebaran and the lower branch of the Hyades (MBT2017, GP1987)",
+      "stars": [
+        21421
+      ],
+      "lines": [],
+      "season": "Winter evening sky, near the Pleiades and Orion (general astronomy).",
+      "summary": "Sǫ' Ahóts'i'í is a pair or small group of stars in the Hyades, the V-shaped cluster around Aldebaran (MBT2017, GP1987). It is one of the constellations Black God is said to have placed (GP1987).",
+      "story": "Maryboy and Begay list this name as the Doubtful Stars and locate it in the Hyades (MBT2017). Griffin-Pierce's catalogue translates it as the Pinching Stars and identifies it with Aldebaran and the lower branch of the Hyades (GP1987). In her summary of Haile's placement story, Black God set these stars in the sky along with Orion, Rabbit Tracks, and the Pleiades (GP1987). No fuller narrative was found in the sources that could be read for this project.",
+      "teachings": "Not documented in the sources read.",
+      "art": "No depiction noted in the sources read.",
+      "sourceKeys": [
+        "MBT2017",
+        "GP1987",
+        "HYG"
+      ],
+      "confidence": "low",
+      "confidenceNote": "Two sources agree on the Hyades region, but no star-by-star list was found. Only Aldebaran (HIP 21421, checked in HYG) is listed because it is the one star a source names.",
+      "image": "taurus-hyades.jpg"
+    },
+    {
+      "id": "tinilei-lizard",
+      "navajoName": "Tiníléí",
+      "nameVariants": [
+        "Na'ashǫ́'ii (Lizard) is a different name that may refer to the same or another figure"
+      ],
+      "englishName": "Gila Monster (Stellarium labels its figure Lizard)",
+      "westernEquivalent": "Andromeda (MBT2017). The Stellarium Lizard figure covers Andromeda with parts of Perseus, Triangulum, Pegasus and Pisces.",
+      "stars": [
+        12777,
+        7607,
+        9640,
+        8068,
+        9505,
+        4436,
+        1366,
+        2912,
+        677,
+        113881,
+        3092,
+        5447,
+        5586,
+        10064,
+        10670
+      ],
+      "lines": [
+        [
+          12777,
+          7607
+        ],
+        [
+          12777,
+          9640
+        ],
+        [
+          7607,
+          8068
+        ],
+        [
+          8068,
+          9505
+        ],
+        [
+          7607,
+          4436
+        ],
+        [
+          4436,
+          1366
+        ],
+        [
+          4436,
+          2912
+        ],
+        [
+          2912,
+          677
+        ],
+        [
+          677,
+          113881
+        ],
+        [
+          677,
+          3092
+        ],
+        [
+          3092,
+          5447
+        ],
+        [
+          5447,
+          5586
+        ],
+        [
+          5447,
+          9640
+        ],
+        [
+          9640,
+          10064
+        ],
+        [
+          10064,
+          10670
+        ]
+      ],
+      "linesAlt": [
+        [
+          12777,
+          9808
+        ],
+        [
+          9808,
+          7607
+        ],
+        [
+          12777,
+          10777
+        ],
+        [
+          10777,
+          9640
+        ],
+        [
+          7607,
+          8068
+        ],
+        [
+          8068,
+          9505
+        ],
+        [
+          7607,
+          4436
+        ],
+        [
+          4436,
+          1366
+        ],
+        [
+          4436,
+          2912
+        ],
+        [
+          2912,
+          114
+        ],
+        [
+          114,
+          113881
+        ],
+        [
+          113881,
+          677
+        ],
+        [
+          677,
+          3092
+        ],
+        [
+          3092,
+          5447
+        ],
+        [
+          5447,
+          5586
+        ],
+        [
+          5447,
+          9640
+        ],
+        [
+          9640,
+          10064
+        ],
+        [
+          10064,
+          10670
+        ]
+      ],
+      "season": "Autumn evening sky (general astronomy for the Andromeda region).",
+      "summary": "Maryboy and Begay list Tiníléí, the Gila Monster, in the region of Andromeda (MBT2017). The Stellarium Navajo sky culture draws a figure it calls Lizard in the same part of the sky (Stellarium-SC).",
+      "story": "This figure is included because it is one of the eight figures in the Stellarium Navajo data, where it is labeled Lizard and drawn across Andromeda (Stellarium-SC). Maryboy and Begay's list places the Gila Monster, Tiníléí, in Andromeda, which suggests the two are the same figure, but no source read for this project states that directly (MBT2017). Griffin-Pierce's catalogue separately lists a Lizard among constellations recorded by Franc Newcomb (GP1987). No story for this constellation was found in the sources that could be read, so none is given here.",
+      "teachings": "Not documented in the sources read.",
+      "art": "No depiction noted in the sources read.",
+      "sourceKeys": [
+        "MBT2017",
+        "GP1987",
+        "Stellarium-SC",
+        "Stellarium-main",
+        "HYG"
+      ],
+      "confidence": "low",
+      "confidenceNote": "The match between Stellarium's Lizard and Tiníléí is an inference from sky position, not a sourced statement. Line figure taken from the Stellarium Navajo sky culture (GNU GPL v2.0), which is a modern drawing based on Don Childrey's book, not a traditional star list. Several vertices are faint stars (magnitude 6 to 10) used only to shape the drawing.",
+      "image": "andromeda.jpg"
+    }
+  ]
+}
