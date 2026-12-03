@@ -351,6 +351,7 @@ a:hover {
 /* Paper scrollbars */
 .note__scroll,
 .dialog__body,
+.intro__scroll,
 .tour__body {
   scrollbar-width: thin;
   scrollbar-color: rgb(28 22 18 / 0.55) transparent;

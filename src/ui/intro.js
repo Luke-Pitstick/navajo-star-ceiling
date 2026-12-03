@@ -62,7 +62,9 @@ export function createIntro(ctx) {
   );
   const actionsRow = h('div', { class: 'intro__actions' }, begin, explore, status);
 
-  const leaf = h('div', { class: 'intro__leaf' }, ack, actionsRow);
+  // On a short desktop window only the about note scrolls; the title and the ways in stay put.
+  const scroll = h('div', { class: 'intro__scroll' }, ack);
+  const leaf = h('div', { class: 'intro__leaf' }, scroll, actionsRow);
   const inner = h('div', { class: 'intro__inner' }, masthead, leaf);
   const el = h('section', { class: 'intro is-fonts-pending', 'aria-labelledby': 'intro-title' }, inner);
   ctx.layer.append(el);

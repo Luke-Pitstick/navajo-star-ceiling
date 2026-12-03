@@ -68,7 +68,9 @@
 
 .intro__title {
   font-family: var(--font-hand);
-  font-size: clamp(2.3rem, 5.4vw, 4.25rem);
+  /* Also capped by height, so a short window (a laptop at 125-150% display scaling) keeps
+     room for the about note and the buttons. */
+  font-size: clamp(2rem, min(5.4vw, 8.5vh), 4.25rem);
   font-weight: 650;
   line-height: 1.02;
   letter-spacing: -0.01em;
@@ -91,6 +93,39 @@
   padding: clamp(22px, 3.2vw, 42px) clamp(20px, 3.4vw, 46px) clamp(20px, 2.6vw, 32px);
   color: var(--charcoal);
   rotate: -0.35deg;
+}
+
+/* Desktop: the page is exactly the viewport. The masthead and the buttons keep their size and
+   the about note scrolls inside the leaf when the window is too short to show it all. */
+@media (min-width: 760px) {
+  .intro:not(.is-failed) .intro__inner {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .intro:not(.is-failed) .intro__masthead,
+  .intro:not(.is-failed) .intro__actions {
+    flex-shrink: 0;
+  }
+
+  .intro:not(.is-failed) .intro__leaf {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .intro:not(.is-failed) .intro__scroll {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* Room for the scrollbar beside the text, not over it. */
+    margin-right: -0.6rem;
+    padding-right: 0.6rem;
+    /* The text fades out at the cut so it reads as "more below"; the padding lets the last
+       line scroll clear of the fade. */
+    padding-bottom: 1.4rem;
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 1.8rem), transparent);
+  }
 }
 
 /* The about note: distinct but quiet, set off by a pencilled rule. */

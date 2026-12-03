@@ -183,11 +183,13 @@ function buildModel(content) {
 
 /**
  * Wrap the Experience so the UI never throws if the scene failed, and so camera motion is
- * instant for visitors who ask for reduced motion.
+ * instant for visitors who ask for reduced motion. The rock-to-sky fade is left to the scene:
+ * it moves nothing, and Windows reports reduced motion whenever its "Animation effects" setting
+ * is off, so making it instant would cut the main transition for many visitors.
  */
 function wrapExperience(experience, store) {
   const motion = (opts) => (prefersReducedMotion() ? { ...(opts || {}), durationMs: 0 } : opts);
-  const animated = new Set(['focusPoi', 'clearFocus', 'lookAt', 'setCeilingVisibility', 'setTime']);
+  const animated = new Set(['focusPoi', 'clearFocus', 'lookAt', 'setTime']);
   return {
     raw: experience,
     on(event, handler) {

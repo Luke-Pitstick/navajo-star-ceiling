@@ -79,7 +79,8 @@ export const config = {
   reducedMotion: {
     cameraDurationMs: 250,
     sweepDurationMs: 400,
-    ceilingDurationMs: 600,
+    // The rock-to-sky fade moves nothing, so it stays a real (shorter) fade.
+    ceilingDurationMs: 2000,
   },
 
   sky: {
