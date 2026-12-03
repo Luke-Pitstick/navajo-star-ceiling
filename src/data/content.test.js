@@ -46,9 +46,6 @@ describe('content integrity', () => {
   });
 
   it('links only to pois that exist', () => {
-    for (const poi of content.pois) {
-      for (const id of poi.related ?? []) expect(poiIds.has(id), `${poi.id} -> ${id}`).toBe(true);
-    }
     for (const step of content.tour) {
       for (const id of [step.poiId, step.waitForPoi, ...(step.highlight ?? [])]) {
         if (id) expect(poiIds.has(id), `${step.id} -> ${id}`).toBe(true);

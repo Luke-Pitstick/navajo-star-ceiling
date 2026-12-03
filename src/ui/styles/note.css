@@ -195,55 +195,6 @@
   margin-top: 0.5rem;
 }
 
-.note__subhead {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 1.4rem 0 0.55rem;
-  font-family: var(--font-hand);
-  font-size: var(--step--1);
-  font-weight: 650;
-}
-
-.note__subhead::before {
-  content: '';
-  width: 12px;
-  height: 12px;
-  background: var(--cross-0-charcoal) center / contain no-repeat;
-}
-
-.note__related-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 0;
-  list-style: none;
-}
-
-.note__related-tab {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
-  padding: 0.4rem 0.8rem 0.45rem;
-  text-align: left;
-}
-
-.note__related-navajo {
-  font-size: var(--step--1);
-}
-
-.note__related-english {
-  color: var(--ink-muted);
-  font-family: var(--font-body);
-  font-size: var(--step--2);
-  font-style: italic;
-  font-weight: 400;
-}
-
-.note__related-tab:hover .note__related-english {
-  color: var(--charcoal);
-}
-
 /* Sources disclosure: closed by default so the note stays short. */
 .note__sources {
   margin-top: 1.1rem;

@@ -1,7 +1,7 @@
-// Title screen over the dimmed scene: title, the acknowledgment and two ways
+// Title screen over the dimmed scene: title, what the project is, the acknowledgment and two ways
 // in. Shows a loading state until experience.ready, and a no-WebGL fallback if it rejects.
 
-import { h, tab, replace, prefersReducedMotion } from './dom.js';
+import { h, tab, replace, prefersReducedMotion, withEmailLinks } from './dom.js';
 import { cross, rule } from './icons.js';
 import { attachPaper } from './paper.js';
 import { buildPoiList } from './poi-list.js';
@@ -29,7 +29,7 @@ export function createIntro(ctx) {
   );
 
   const seasonBlock = model.inSeason
-    ? h('p', { class: 'ack__season' }, 'It is winter, so the star stories are included.')
+    ? null
     : season?.notice?.length
       ? h('div', { class: 'ack__notice' }, season.notice.map((p) => h('p', { text: p })))
       : null;
@@ -38,8 +38,14 @@ export function createIntro(ctx) {
     { class: 'ack intro__ack', 'aria-labelledby': 'intro-ack-title' },
     rule(12, true),
     rule(13),
-    h('h2', { class: 'ack__title', id: 'intro-ack-title' }, cross(8, 'cross ack__cross'), h('span', { text: 'Acknowledgment' })),
-    (meta.acknowledgment || []).map((p) => h('p', { text: p })),
+    h('h2', { class: 'ack__title', id: 'intro-ack-title' }, cross(8, 'cross ack__cross'), h('span', { text: 'About this project' })),
+    (meta.about || []).map((p) => h('p', {}, withEmailLinks(p))),
+    meta.acknowledgment?.length
+      ? h('h3', { class: 'ack__title ack__title--sub' }, cross(9, 'cross ack__cross'), h('span', { text: 'Acknowledgment' }))
+      : null,
+    meta.acknowledgment?.length
+      ? h('div', { class: 'intro__ack-text' }, meta.acknowledgment.map((p) => h('p', { text: p })))
+      : null,
     seasonBlock,
   );
 

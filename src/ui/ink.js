@@ -254,7 +254,7 @@ export function grainDataUrl() {
  * @param {number} seed
  * @param {{shadow?:number, tone?:'paper'|'light', torn?:boolean, idSuffix:string}} opts
  */
-export function paperMarkup(w, h, seed, { shadow = 6, tone = 'paper', smudges = true, idSuffix }) {
+export function paperMarkup(w, h, seed, { shadow = 6, tone = 'paper', idSuffix }) {
   const rand = rng(seed);
   const pad = 10;
   const pts = cutPaperPoints(w, h, rand, { amp: Math.min(1.6, 0.6 + w / 600), step: between(rand, 55, 90) });
@@ -262,23 +262,12 @@ export function paperMarkup(w, h, seed, { shadow = 6, tone = 'paper', smudges = 
   const frame = inkFrame(w, h, rand, { width: 2.6, overshoot: 8 });
   const fill = tone === 'light' ? INK.paperLight : INK.paper;
   const clip = `ui-paper-clip-${idSuffix}`;
-  // Smoke: a few soft soot stains, mostly toward the bottom edge (the side facing the fire).
-  let stains = '';
-  const count = 2 + Math.floor(rand() * 3);
-  // The random numbers are drawn even without smudges, so the sheet's frame keeps its shape.
-  for (let i = 0; i < count; i += 1) {
-    const sx = between(rand, 0, w);
-    const sy = rand() < 0.65 ? between(rand, h * 0.7, h) : between(rand, 0, h);
-    const sr = between(rand, 40, 120);
-    if (smudges) stains += `<ellipse cx="${r1(sx)}" cy="${r1(sy)}" rx="${r1(sr * 1.4)}" ry="${r1(sr)}" fill="url(#ui-smudge)"/>`;
-  }
   return `<svg class="paper__svg" width="${w + pad * 2}" height="${h + pad * 2}" viewBox="${-pad} ${-pad} ${w + pad * 2} ${h + pad * 2}" aria-hidden="true" focusable="false">
 <defs><clipPath id="${clip}"><path d="${d}"/></clipPath></defs>
 ${shadow ? `<path d="${d}" transform="translate(${shadow} ${shadow + 1})" fill="${INK.soot}" opacity=".72"/>` : ''}
 <path d="${d}" fill="${fill}"/>
 <g clip-path="url(#${clip})">
 <rect x="0" y="0" width="${w}" height="${h}" fill="url(#ui-grain)"/>
-${stains}
 <path d="${d}" fill="none" stroke="${INK.paperEdge}" stroke-width="26" opacity=".32"/>
 <path d="${d}" fill="none" stroke="${INK.paperEdge}" stroke-width="10" opacity=".55"/>
 <path d="${d}" fill="none" stroke="#7d6744" stroke-width="3" opacity=".45"/>

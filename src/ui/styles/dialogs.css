@@ -179,6 +179,16 @@
   width: min(640px, calc(100vw - 28px));
 }
 
+/* Small-screen note shown before the title screen on phones. */
+.dialog--notice {
+  width: min(420px, calc(100vw - 28px));
+}
+
+.dialog__continue {
+  margin-top: 1.1rem;
+  padding: 0.55rem 1.3rem 0.6rem;
+}
+
 /* Lightbox */
 .dialog--lightbox {
   width: min(1100px, calc(100vw - 28px));

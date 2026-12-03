@@ -31,6 +31,17 @@ export function append(el, children) {
   return el;
 }
 
+/**
+ * Text with any email addresses in it turned into mailto links. Returns children for h().
+ * @param {string} text
+ */
+export function withEmailLinks(text) {
+  return String(text || '')
+    .split(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/)
+    .map((part, i) => (i % 2 ? h('a', { href: `mailto:${part}`, text: part }) : part))
+    .filter(Boolean);
+}
+
 /** Replace all children. */
 export function replace(el, ...children) {
   el.replaceChildren();

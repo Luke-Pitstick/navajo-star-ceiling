@@ -308,7 +308,7 @@ a:hover {
   transform: translateY(1px) rotate(-6deg);
 }
 
-/* A pencilled disclosure: a painted cross that turns when opened (acknowledgment). */
+/* A pencilled disclosure: a painted cross that turns when opened */
 .disclosure > summary {
   display: inline-flex;
   align-items: center;

@@ -74,7 +74,6 @@ if (options.get('full')) {
     navajoName: i % 2 ? 'Tłʼiish Tsoh' : '',
     englishName: `TEST ceiling feature ${i + 1}`,
     ceilingPosition: { x: -0.6 + i * 0.25, y: 0.4 - i * 0.1 },
-    related: [],
   }));
   const skyNames = ['Átsé Etsʼózí', 'Hastiin Sikʼaíʼí', 'Haashchʼééshzhiní', 'Gah Heetʼeʼii', 'Maʼii Bizǫʼ', 'Iiʼni'];
   add('sky', 10, (i) => ({
@@ -82,7 +81,6 @@ if (options.get('full')) {
     id: `test-sky-${i}`,
     navajoName: skyNames[i % skyNames.length],
     englishName: `TEST sky feature ${i + 1}`,
-    related: [],
   }));
   for (let i = 0; i < 20; i += 1) {
     content.sources[`test-src-${i}`] = {

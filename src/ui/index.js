@@ -13,6 +13,7 @@ import { createTour } from './tour.js';
 import { createSkyControls } from './sky-controls.js';
 import { createSources } from './sources.js';
 import { createAbout } from './about.js';
+import { createScreenNotice } from './screen-notice.js';
 import { createHints } from './hints.js';
 
 const NARROW_QUERY = '(max-width: 899px)';
@@ -62,6 +63,7 @@ export function createUI({ root, experience, content }) {
   createAbout(ctx);
   createHints(ctx);
   createIntro(ctx);
+  createScreenNotice(ctx);
 
   // Expose the dock's parts' heights to CSS so the field note never sits under
   // the walk card or the sky readout.

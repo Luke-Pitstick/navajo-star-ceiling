@@ -182,32 +182,6 @@ export function createPopup(ctx) {
       }
     }
 
-    const related = (poi.related || []).map((id) => model.poisById.get(id)).filter(Boolean);
-    if (related.length) {
-      parts.push(
-        h(
-          'section',
-          { class: 'note__related', 'aria-labelledby': 'note-related' },
-          h('h3', { class: 'note__subhead', id: 'note-related', text: 'Related notes' }),
-          h(
-            'ul',
-            { class: 'note__related-list' },
-            related.map((r) =>
-              h(
-                'li',
-                {},
-                tab(
-                  { tone: 'light', class: 'note__related-tab', onClick: () => openPoi(r.id) },
-                  r.navajoName ? nv(r.navajoName, 'note__related-navajo') : null,
-                  h('span', { class: 'note__related-english', text: r.englishName }),
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-    }
-
     const keys = (poi.sources || []).filter((k) => model.sourceNumber.has(k));
     if (keys.length) {
       keys.sort((a, b) => model.sourceNumber.get(a) - model.sourceNumber.get(b));

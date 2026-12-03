@@ -56,11 +56,6 @@ export function installSvgDefs(parent) {
     <pattern id="ui-grain" patternUnits="userSpaceOnUse" width="256" height="256">
       ${grain ? `<image href="${grain}" width="256" height="256"/>` : ''}
     </pattern>
-    <radialGradient id="ui-smudge">
-      <stop offset="0" stop-color="#3b2614" stop-opacity=".16"/>
-      <stop offset=".55" stop-color="#3b2614" stop-opacity=".06"/>
-      <stop offset="1" stop-color="#3b2614" stop-opacity="0"/>
-    </radialGradient>
     <filter id="ui-wobble" x="-20%" y="-20%" width="140%" height="140%">
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
       <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>

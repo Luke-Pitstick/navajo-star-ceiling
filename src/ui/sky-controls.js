@@ -1,5 +1,5 @@
 // Sky controls (bottom right): the time at the site, on the one night the sky is drawn for, and the
-// open sky / painted ceiling toggle.
+// open sky / star ceiling toggle.
 
 import { h, tab } from './dom.js';
 import { attachPaper } from './paper.js';
@@ -48,7 +48,7 @@ export function createSkyControls(ctx) {
 
     if (pendingCeiling !== null && Math.abs(s.ceiling - pendingCeiling) < 0.02) pendingCeiling = null;
     const rockShown = (pendingCeiling ?? (s.ceiling >= 0.5 ? 1 : 0)) === 1;
-    ceilingButton.firstElementChild.textContent = rockShown ? 'Show the open sky' : 'Show the painted ceiling';
+    ceilingButton.firstElementChild.textContent = rockShown ? 'Show the open sky' : 'Show the star ceiling';
   }
 
   store.subscribe(render);

@@ -35,15 +35,16 @@ const content = {
   meta: {
     title: 'Under the Star Ceiling',
     subtitle: 'An interactive look at a Navajo star ceiling and the night sky above it',
-    acknowledgment: [
-      'I am not Diné, and this is a student project. Everything here comes from material that Diné educators and researchers chose to publish, mainly the work of Nancy C. Maryboy and David H. Begay of the Indigenous Education Institute. No Diné person or organization reviewed this site. Any mistakes are mine.',
-      'Star stories vary between families and clans. When a note says "one telling", there are other versions too, and the one given here is not more correct than the others.',
-      'This interactive star ceiling is based on a real Diné star ceiling, the Many Stars ceiling in Canyon del Muerto, part of Canyon de Chelly National Monument. The shelter and its painted stars are my reconstruction from photographs and published descriptions, not a survey of the site. Canyon de Chelly is also a place where people live, and visitors can only go into the canyon with an authorized Navajo guide.',
-    ],
     about: [
-      'A project for ASTR 2000 (cultural astronomy), Fall 2026.',
-      'The stars are real: 8,920 stars from the HYG catalog as seen from Canyon de Chelly, with Diné constellations matched to Western stars following Maryboy, Begay and Teren (2017). The shelter, its painted stars and the fire are my reconstruction from published descriptions and Von Del Chamberlain’s photographs. The sky is the night of December 2, 2026, with no Moon, planets or twilight.',
+      'This is my project for ASTR 2000 (cultural astronomy), Fall 2026.',
+      'This interactive Diné star ceiling is based on the Many Stars star ceiling in Canyon de Chelly. The written notes and stories are from Diné educators and researchers, mainly Nancy C. Maryboy and David H. Begay of the Indigenous Education Institute. No Diné person or organization reviewed this site. Any mistakes are mine.',
+      'Star stories vary between families and clans, and no one version is more correct than the others.',
+      'The night sky includes three constellations that are also in our textbook.',
       'I left out anything ceremonial, constellations elders asked not to be located, and constellations my sources don’t pin to specific stars.',
+      'Please contact me at luke.pitstick@colorado.edu if you have any suggestions for how I could make this better or more accurate.',
+    ],
+    acknowledgment: [
+      'I am grateful to the Diné people, whose knowledge of the sky this site draws on, and to the educators and researchers who chose to share it. The star ceilings and Canyon de Chelly are on Navajo Nation land, in Diné Bikéyah, and are part of a living culture. I am not Diné, and I have tried to share only what Diné people have made public.',
     ],
     storySeason: {
       start: { month: 10, day: 1 },
@@ -79,7 +80,7 @@ const content = {
       englishName: 'The painted stars',
       ceilingPosition: { x: -0.2, y: 0.05 },
       summary:
-        'Each small cross is a star. Diné people painted or stamped them onto the ceilings of rock shelters around the Four Corners, usually as equal-armed crosses 3 to 5 inches wide in black, red or white. About 80 star ceilings are known, around two thirds of them in Canyon de Chelly National Monument, with anything from a single star to several hundred. Older papers call them "planetaria", but researchers now say "star ceilings", since the old name assumed the crosses mapped constellations. This ceiling is a reconstruction. No measured plan exists, so I chose its 260 stars and their places from written descriptions and Von Del Chamberlain’s photos.',
+        'Each small cross is a star. Diné people painted or stamped them onto the ceilings of rock shelters around the Four Corners, usually as equal-armed crosses 3 to 5 inches wide in black, red or white. About 80 star ceilings are known, around two thirds of them in Canyon de Chelly (Tséyiʼ) National Monument and others in Dinétah, the older Diné homeland in northwestern New Mexico. Each has anything from a single star to several hundred. Researchers call them "star ceilings". This ceiling is a reconstruction of one of them.',
       image: {
         src: 'images/ceiling/many-stars-ceiling.jpg',
         alt: 'Looking up at a soot-dark sandstone ceiling scattered with dozens of small white crosses, with a few black crosses on the paler rock at its edges.',
@@ -101,7 +102,6 @@ const content = {
         'christian-2026',
         'chamberlain-photos',
       ],
-      related: ['two-fields', 'how-made', 'not-a-map'],
     },
     {
       id: 'two-fields',
@@ -111,7 +111,7 @@ const content = {
       englishName: 'Black and white stars',
       ceilingPosition: { x: 0.24, y: 0.22 },
       summary:
-        'This reconstruction is based on the Many Stars ceiling in Canyon del Muerto, part of Canyon de Chelly National Monument, which E. C. Krupp calls the most striking star ceiling. One section has white stars on a black background, and the next has black stars on pale rock, the two running into each other across overlapping layers of stone. To me the black section looks like smoke-darkened rock with white stars stamped over it, though no published source says so. Nobody has published a star count or a date for this ceiling. Ceilings around Canyon de Chelly date from the early 1800s to 1864.',
+        'My research could not find out why part of the ceiling is black while the rest is pale rock. My own guess is that the black section is soot from fires burned underneath it. If that is true, it would make sense that the stars on it are white, while the stars on the pale rock are black. Some photographs do show both white and black stars on the black rock, though. These are only my guesses, and I could not find them in any research.',
       image: {
         src: 'images/ceiling/many-stars-two-fields.jpg',
         alt: 'Bands of layered sandstone: black crosses on a pale band at the top, white crosses on two dark bands below.',
@@ -125,7 +125,6 @@ const content = {
         { label: 'ICOMOS and IAU case study with photographs, page 73 (PDF)', url: ICOMOS_STUDY },
       ],
       sources: ['krupp-2015', 'mccluskey-chamberlain-2010', 'chamberlain-photos', 'schaafsma-1980', 'jett-1984'],
-      related: ['painted-stars', 'not-a-map'],
     },
     {
       id: 'how-made',
@@ -146,7 +145,6 @@ const content = {
         sourceUrl: uvuItem(169),
       },
       sources: ['jett-1984', 'ruggles-2005', 'schaafsma-1980', 'williamson-1984', 'chamberlain-photos'],
-      related: ['painted-stars', 'not-a-map'],
     },
     {
       id: 'not-a-map',
@@ -167,7 +165,6 @@ const content = {
         sourceUrl: uvuItem(163),
       },
       sources: ['mccluskey-chamberlain-2010', 'krupp-2015', 'ruggles-2005', 'williamson-1984', 'grant-1978'],
-      related: ['how-made', 'why-here', 'nahookos-bika'],
     },
     {
       id: 'why-here',
@@ -177,7 +174,7 @@ const content = {
       englishName: 'Why paint stars on a ceiling?',
       ceilingPosition: { x: 0.05, y: 0.62 },
       summary:
-        'There isn’t one agreed answer. The most common view, from Von Del Chamberlain and Polly Schaafsma, is that the painted stars brought the protective and healing power of the real stars into a place, perhaps turning a shelter into a shrine. Stephen Jett linked them with protection against witchcraft, though some people he talked to said the crosses were sometimes made just for fun. Diné accounts differ too. In 1973 Claude Britt was told the paintings were still very sacred, while a 2010 study says they are not known to be used in ceremonies today. Some of what Diné people know about these places has not been shared publicly.',
+        'There isn’t one agreed answer. The most common view, from Von Del Chamberlain and Polly Schaafsma, is that the painted stars brought the protective and healing power of the real stars into a place, perhaps turning a shelter into a shrine. Diné accounts also differ between families and clans. In 1973 Claude Britt was told the paintings were still very sacred, while a 2010 study says they are not known to be used in ceremonies today. Some of what Diné people know about these places has not been shared publicly.',
       image: {
         src: 'images/ceiling/ute-raid-panel-shelter.jpg',
         alt: 'Painted horses and riders on the pale wall of a rock shelter.',
@@ -197,7 +194,6 @@ const content = {
         'mccluskey-chamberlain-2010',
         'krupp-2015',
       ],
-      related: ['not-a-map', 'painted-stars'],
     },
 
     // --------------------------------------------------------------------- sky
@@ -216,7 +212,7 @@ const content = {
       offSeasonSummary:
         'Náhookǫs Bikǫʼ is Polaris, the North Star. It stays nearly still above the northern horizon while the rest of the sky turns around it. Its height above the horizon equals your latitude, which is about 36 degrees here. You can see it any night of the year.',
       summary:
-        'Náhookǫs Bikǫʼ, the Central Fire, is Polaris, the North Star. Diné educators Nancy Maryboy and David Begay explain that it stands for the fire in the center of a hogan, and because it doesn’t move, for stability and balance in the home. The Male and Female Revolving Ones circle it like a family sitting around the hearth, and all three form one constellation. The word náhookǫs also means north, and you can find this star due north any night of the year.',
+        'Náhookǫs Bikǫʼ, the Central Fire, is Polaris, the North Star. Diné educators Nancy Maryboy and David Begay explain that it stands for the fire in the center of a hogan, the traditional Diné home. Because it doesn’t move, it also stands for stability and balance in the home. It is said that the Male and Female Revolving Ones circle it like a family sitting around the hearth, and all three form one constellation. The word náhookǫs also means north, and you can find this star due north any night of the year.',
       image: {
         src: 'images/sky/polaris-star-trails.jpg',
         alt: 'Long-exposure photograph of stars drawing circles around a nearly still point in the sky.',
@@ -226,7 +222,6 @@ const content = {
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Star_trails_Polaris.JPG',
       },
       sources: ['maryboy-begay-teren-2017', 'nasa-navajo-2006', 'utah-archives-2017'],
-      related: ['nahookos-bika', 'nahookos-biaad'],
     },
     {
       id: 'nahookos-bika',
@@ -250,7 +245,7 @@ const content = {
       offSeasonSummary:
         'Náhookǫs Biʼkąʼ is based on the Big Dipper, the seven bright stars in Ursa Major. From this latitude it never fully sets. It circles Polaris once a day. On early winter evenings it is low in the north, and on spring evenings it is high overhead.',
       summary:
-        'Náhookǫs Biʼkąʼ, the Male Revolving One, is the Diné constellation made from the seven stars of the Big Dipper. Maryboy and Begay describe him as a warrior and a leader, a father who protects and provides for his family. His name comes from how he turns over as he travels around the Central Fire, low in the north on a December evening and high in the northeast by dawn. In Irvin K. James’s telling, First Man laid out this pattern with seven stones on a buckskin before it was placed in the north next to the fire.',
+        'Náhookǫs Biʼkąʼ, the Male Revolving One, is the Diné constellation made from the seven stars of the Big Dipper. He is described as a warrior and a leader, a father who protects and provides for his family. His name comes from how he turns over as he travels around the Central Fire, low in the north on a December evening and high in the northeast by dawn.',
       image: {
         src: 'images/sky/big-dipper.jpg',
         alt: 'Wide photograph of the stars of Ursa Major, with the seven stars of the Big Dipper prominent.',
@@ -260,7 +255,6 @@ const content = {
         sourceUrl: 'https://noirlab.edu/public/images/ursa-major/',
       },
       sources: ['maryboy-begay-teren-2017', 'nasa-navajo-2006', 'griffin-pierce-1987'],
-      related: ['nahookos-biko', 'nahookos-biaad'],
     },
     {
       id: 'nahookos-biaad',
@@ -279,9 +273,9 @@ const content = {
       bestTime: '2026-12-02T21:00:00-07:00',
       seasonal: true,
       offSeasonSummary:
-        'Náhookǫs Biʼáád is usually identified as Cassiopeia, the W-shaped group of five stars on the other side of Polaris from the Big Dipper. A few published sources say it is the Little Dipper instead. From this latitude it never fully sets.',
+        'Náhookǫs Biʼáád is usually identified as Cassiopeia, the W-shaped group of five stars on the other side of Polaris from the Big Dipper. From this latitude it never fully sets.',
       summary:
-        'Náhookǫs Biʼáád, the Female Revolving One, is the partner of the Male Revolving One. She is usually identified as Cassiopeia, though a few sources say the Little Dipper. She stands for motherhood, nourishment and a stable home, and her tools are the grinding stone and stirring sticks, so she can always feed her family. She circles the Central Fire opposite her partner, so when one is low the other is high. In Irvin K. James’s telling, First Woman made her pattern from five stones. She is highest on autumn and early winter evenings.',
+        'Náhookǫs Biʼáád, the Female Revolving One, is the partner of the Male Revolving One. She is usually identified as Cassiopeia. She stands for motherhood, nourishment and a stable home, and her tools are the grinding stone and stirring sticks, so she can always feed her family. She circles the Central Fire opposite her partner, so when one is low the other is high. She is highest on autumn and early winter evenings.',
       image: {
         src: 'images/sky/cassiopeia.jpg',
         alt: 'Wide photograph of the Milky Way star field around the five bright stars of Cassiopeia.',
@@ -291,7 +285,6 @@ const content = {
         sourceUrl: 'https://noirlab.edu/public/images/cassiopeia/',
       },
       sources: ['maryboy-begay-teren-2017', 'nasa-navajo-2006', 'griffin-pierce-1987', 'nhmu-placing-stars'],
-      related: ['nahookos-biko', 'nahookos-bika'],
     },
     {
       id: 'hastiin-sikaii',
@@ -324,7 +317,6 @@ const content = {
         sourceUrl: 'https://noirlab.edu/public/images/corvus/',
       },
       sources: ['maryboy-begay-teren-2017', 'griffin-pierce-1987'],
-      related: ['nahookos-biko', 'nahookos-bika'],
     },
   ],
 
@@ -334,7 +326,7 @@ const content = {
       title: 'In the shelter',
       body: [
         'It’s a winter night near Canyon de Chelly, in Diné Bikéyah, the Navajo homeland. You’re sitting on the sandy floor of a rock shelter next to a small fire of juniper and pinyon.',
-        'The shelter is a reconstruction based on published descriptions of one real site. Drag to look around, then click Next.',
+        'The shelter is a reconstruction based on published descriptions of the Many Stars site in Canyon de Chelly. Drag to look around, then click Next.',
       ],
       view: { azimuthDeg: 0, altitudeDeg: -2, fovDeg: 78 },
       ceiling: 1,
@@ -368,7 +360,6 @@ const content = {
       title: 'No constellations',
       body: [
         'You won’t find the Big Dipper in these crosses. Researchers who have studied star ceilings say they show a general starry sky, not specific constellations.',
-        'The Diné constellations are in the real sky. Next, the rock fades away so you can see it.',
       ],
       poiId: 'not-a-map',
       ceiling: 1,

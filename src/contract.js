@@ -55,7 +55,6 @@
  * @property {{label:string, url:string}[]} [links]
  *   Outbound "see for yourself" links, e.g. archive photographs that are in copyright and so
  *   cannot be embedded. Rendered as a short list of external links in the popup.
- * @property {string[]} [related]     Ids of related POIs.
  *
  * @typedef {Object} PaintedStar  One painted cross on the rock ceiling.
  * @property {number} x   -1..1, east positive (ceiling plan, same frame as ceilingPosition)
@@ -86,7 +85,7 @@
  * @property {string} [url]
  *
  * @typedef {Object} Content
- * @property {{title:string, subtitle:string, acknowledgment:string[], about:string[],
+ * @property {{title:string, subtitle:string, about:string[], acknowledgment:string[],
  *   storySeason:{start:{month:number, day:number}, end:{month:number, day:number}, notice:string[]}}} meta
  *   storySeason: the winter storytelling season (inclusive, wraps the new year, judged by the
  *   visitor's real local date, not the simulated sky time). Months are 1-12.
