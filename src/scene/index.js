@@ -654,10 +654,6 @@ export function createExperience({ canvas, labelLayer, content, starCatalog }) {
   // Animations
   // ---------------------------------------------------------------------------------------
 
-  function scaledDuration(ms, reducedMs) {
-    return state.reducedMotion ? Math.min(ms, reducedMs) : ms;
-  }
-
   function cancelCameraTween() {
     if (state.cameraTween) {
       const tween = state.cameraTween;
@@ -696,8 +692,7 @@ export function createExperience({ canvas, labelLayer, content, starCatalog }) {
     const from = state.ceilingVisibility;
     const to = Math.min(1, Math.max(0, target));
     state.ceilingTween?.cancel();
-    const fullMs = Number.isFinite(durationMs) ? durationMs : config.ceilingTransition.durationMs * Math.abs(to - from);
-    const ms = scaledDuration(fullMs, config.reducedMotion.ceilingDurationMs);
+    const ms = Number.isFinite(durationMs) ? durationMs : config.ceilingTransition.durationMs * Math.abs(to - from);
     const tween = tweens.start({
       durationMs: ms,
       ease: easeInOutSine,
@@ -717,10 +712,7 @@ export function createExperience({ canvas, labelLayer, content, starCatalog }) {
     const startLst = currentLst();
     const delta = wrap180(lstDeg(targetMs, site.longitudeDeg) - startLst);
     state.sweep?.tween.cancel();
-    const ms = scaledDuration(
-      Number.isFinite(durationMs) ? durationMs : config.time.sweepDurationMs,
-      config.reducedMotion.sweepDurationMs,
-    );
+    const ms = Number.isFinite(durationMs) ? durationMs : config.time.sweepDurationMs;
     const sweep = { lst: startLst, timeMs: startMs, tween: null };
     state.sweep = sweep;
     sweep.tween = tweens.start({
@@ -774,7 +766,7 @@ export function createExperience({ canvas, labelLayer, content, starCatalog }) {
           console.warn(`[scene] focusPoi: unknown or unplaceable POI "${id}"`);
           return;
         }
-        const duration = scaledDuration(opts.durationMs ?? config.focus.durationMs, config.reducedMotion.cameraDurationMs);
+        const duration = opts.durationMs ?? config.focus.durationMs;
         const jobs = [];
         if (poi.layer === 'sky') jobs.push(animateCeiling(0));
         if (poi.layer === 'ceiling') jobs.push(animateCeiling(1));
@@ -784,7 +776,7 @@ export function createExperience({ canvas, labelLayer, content, starCatalog }) {
           const { altDeg } = worldToAltAz(poiDirection(poi));
           const best = parseInstant(poi.bestTime);
           if (altDeg < config.focus.lowAltitudeDeg && Number.isFinite(best)) {
-            const sweepMs = scaledDuration(config.time.sweepDurationMs, config.reducedMotion.sweepDurationMs);
+            const sweepMs = config.time.sweepDurationMs;
             jobs.push(animateTime(best, sweepMs));
             delay = sweepMs * 0.4;
           }
@@ -804,7 +796,7 @@ export function createExperience({ canvas, labelLayer, content, starCatalog }) {
         state.focusId = null;
         stopTracking();
         if (hadFocus) emitter.emit('focus:change', { id: null });
-        const duration = scaledDuration(opts.durationMs ?? config.focus.clearFocusDurationMs, config.reducedMotion.cameraDurationMs);
+        const duration = opts.durationMs ?? config.focus.clearFocusDurationMs;
         const view = { ...ctx.controls.view, fovDeg: config.camera.defaultFov };
         await animateCamera(() => view, duration);
       },
@@ -816,7 +808,7 @@ export function createExperience({ canvas, labelLayer, content, starCatalog }) {
         state.framing = { x: Math.min(1, Math.max(0, x)), y: Math.min(1, Math.max(0, y)) };
         if (ctx && state.tracking && state.focusId && !state.cameraTween) {
           const poi = poiById.get(state.focusId);
-          animateCamera(() => focusTarget(poi), scaledDuration(700, config.reducedMotion.cameraDurationMs)).then(() => {});
+          animateCamera(() => focusTarget(poi), 700).then(() => {});
         }
       },
 
@@ -849,7 +841,7 @@ export function createExperience({ canvas, labelLayer, content, starCatalog }) {
           });
           return { azimuthDeg: framed.azimuthDeg, altitudeDeg: framed.altitudeDeg, fovDeg: want.fovDeg };
         };
-        const duration = scaledDuration(opts.durationMs ?? config.focus.lookAtDurationMs, config.reducedMotion.cameraDurationMs);
+        const duration = opts.durationMs ?? config.focus.lookAtDurationMs;
         await animateCamera(target, duration);
       },
 

@@ -1,7 +1,7 @@
 // UI overlay composition. Builds the shared context (store, experience wrapper, content model,
 // actions) and mounts each component into the #ui root.
 
-import { h, navajoText, prefersReducedMotion } from './dom.js';
+import { h, navajoText } from './dom.js';
 import { createStore, initialState } from './store.js';
 import { installSvgDefs } from './icons.js';
 import { installGeneratedStyles } from './paper.js';
@@ -182,14 +182,13 @@ function buildModel(content) {
 }
 
 /**
- * Wrap the Experience so the UI never throws if the scene failed, and so camera motion is
- * instant for visitors who ask for reduced motion. The rock-to-sky fade is left to the scene:
- * it moves nothing, and Windows reports reduced motion whenever its "Animation effects" setting
- * is off, so making it instant would cut the main transition for many visitors.
+ * Wrap the Experience so the UI never throws if the scene failed. Camera moves, the time sweep
+ * and the rock-to-sky fade play at full length even when the OS asks for reduced motion:
+ * Windows reports that whenever its "Animation effects" setting is off, which turned the whole
+ * tour into a series of jump cuts for many visitors. Reduced motion still calms the twinkle and
+ * the fire (see the scene).
  */
 function wrapExperience(experience, store) {
-  const motion = (opts) => (prefersReducedMotion() ? { ...(opts || {}), durationMs: 0 } : opts);
-  const animated = new Set(['focusPoi', 'clearFocus', 'lookAt', 'setTime']);
   return {
     raw: experience,
     on(event, handler) {
@@ -205,11 +204,6 @@ function wrapExperience(experience, store) {
         return Promise.resolve();
       }
       try {
-        if (animated.has(name)) {
-          // Options are the last argument for these methods.
-          const optIndex = name === 'clearFocus' ? 0 : 1;
-          args[optIndex] = motion(args[optIndex]);
-        }
         return Promise.resolve(experience[name](...args)).catch((err) => {
           console.warn(`experience.${name} failed`, err);
         });
